@@ -4,7 +4,6 @@ import { translations, LANGS } from './translations.jsx'
 import columnOverrides from './caseItemsColumns.js'
 import mediaSizes from './mediaSizes.generated.json'
 import mediaLinks from './mediaLinks.js'
-import { DOT_PATH_D, DOT_VIEWBOX } from './dotPath.js'
 import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
@@ -237,15 +236,8 @@ function ColbMedia({ items }) {
   )
 }
 
-function ColbLabel({ children, className = '' }) {
-  return (
-    <p className={`colb-section-label${className ? ` ${className}` : ''}`}>
-      <svg viewBox={DOT_VIEWBOX} className="colb-label-dot" aria-hidden="true" focusable="false">
-        <path d={DOT_PATH_D} />
-      </svg>
-      {children}
-    </p>
-  )
+function ColbLabel({ children }) {
+  return <p className="colb-section-label">{children}</p>
 }
 
 function ColbNavButton({ id, label, activeId, onNavigate }) {
@@ -264,30 +256,17 @@ function ColbSidebar({ navItems, activeId, onNavigate }) {
   return (
     <nav className="colb-sidebar">
       <ul className="colb-sidebar-list">
-        {navItems.map((entry, i) =>
-          entry.children ? (
-            <li key={i} className="colb-sidebar-item">
-              <span className="colb-sidebar-group">{entry.label}</span>
-              <ul className="colb-sidebar-sublist">
-                {entry.children.map((child) => (
-                  <li key={child.id} className="colb-sidebar-item">
-                    <ColbNavButton id={child.id} label={child.label} activeId={activeId} onNavigate={onNavigate} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ) : (
-            <li key={entry.id} className="colb-sidebar-item">
-              <ColbNavButton id={entry.id} label={entry.label} activeId={activeId} onNavigate={onNavigate} />
-            </li>
-          )
-        )}
+        {navItems.map((entry) => (
+          <li key={entry.id} className="colb-sidebar-item">
+            <ColbNavButton id={entry.id} label={entry.label} activeId={activeId} onNavigate={onNavigate} />
+          </li>
+        ))}
       </ul>
     </nav>
   )
 }
 
-function ColbCaseBody({ sectionIds, navItems, children, footer }) {
+function ColbCaseBody({ sectionIds, navItems, children }) {
   const contentRef = useRef(null)
   const spacerRef = useRef(null)
   const pickedRef = useRef(null)
@@ -381,7 +360,6 @@ function ColbCaseBody({ sectionIds, navItems, children, footer }) {
       <ColbSidebar navItems={navItems} activeId={activeId} onNavigate={handleNavigate} />
       <div className="colb-content">
         {children}
-        {footer}
         <div ref={spacerRef} aria-hidden="true" />
       </div>
     </div>
@@ -509,35 +487,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
     }
   }, [slug, navigate, location.key])
 
-  const caseNav = (
-    <div className="case-nav">
-      <button
-        type="button"
-        className="case-nav-arrow case-nav-arrow-left"
-        aria-label="Previous case"
-        onClick={() => {
-          const i = CASE_ORDER.indexOf(slug)
-          if (i > 0) navigate(`/case/${CASE_ORDER[i - 1]}`)
-          else navigate('/', { state: { scrollToWorks: true } })
-        }}
-      >
-        <img src="/assets/left.svg" alt="" draggable="false" />
-      </button>
-      <button
-        type="button"
-        className="case-nav-arrow case-nav-arrow-right"
-        aria-label="Next case"
-        onClick={() => {
-          const i = CASE_ORDER.indexOf(slug)
-          if (i >= 0 && i < CASE_ORDER.length - 1) navigate(`/case/${CASE_ORDER[i + 1]}`)
-          else navigate('/', { state: { scrollToWorks: true } })
-        }}
-      >
-        <img src="/assets/right.svg" alt="" draggable="false" />
-      </button>
-    </div>
-  )
-
   if (!isKnownCase) return <NotFound lang={lang} />
 
   return (
@@ -582,21 +531,15 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            footer={caseNav}
             sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
-              {
-                label: nav.process,
-                children: [
-                  { id: 'motion-videos', label: nav.motionVideos },
-                  { id: 'brand-social', label: nav.brandSocial },
-                  { id: 'one-pager', label: nav.onePager },
-                  { id: 'gitbook', label: nav.gitbook },
-                  { id: 'brand-kit', label: nav.brandKit },
-                ],
-              },
+              { id: 'motion-videos', label: nav.motionVideos },
+              { id: 'brand-social', label: nav.brandSocial },
+              { id: 'one-pager', label: nav.onePager },
+              { id: 'gitbook', label: nav.gitbook },
+              { id: 'brand-kit', label: nav.brandKit },
               { id: 'output', label: nav.output },
             ]}
           >
@@ -609,8 +552,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               <ColbLabel>{nav.role}</ColbLabel>
               <p className="colb-text">{content.role}</p>
             </section>
-
-            <ColbLabel className="colb-process-label">{nav.process}</ColbLabel>
 
             <section id="motion-videos" className="colb-section">
               <p className="colb-section-label">{nav.motionVideos}</p>
@@ -680,12 +621,11 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            footer={caseNav}
             sectionIds={['context', 'role', 'motion-videos', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
-              { label: nav.process, children: [{ id: 'motion-videos', label: nav.motionVideos }] },
+              { id: 'motion-videos', label: nav.motionVideos },
               { id: 'output', label: nav.output },
             ]}
           >
@@ -698,8 +638,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               <ColbLabel>{nav.role}</ColbLabel>
               <p className="colb-text">{content.role}</p>
             </section>
-
-            <ColbLabel className="colb-process-label">{nav.process}</ColbLabel>
 
             <section id="motion-videos" className="colb-section">
               <p className="colb-section-label">{nav.motionVideos}</p>
@@ -722,18 +660,12 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            footer={caseNav}
             sectionIds={['context', 'role', 'motion-videos', 'banners', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
-              {
-                label: nav.process,
-                children: [
-                  { id: 'motion-videos', label: nav.motionVideos },
-                  { id: 'banners', label: nav.banners },
-                ],
-              },
+              { id: 'motion-videos', label: nav.motionVideos },
+              { id: 'banners', label: nav.banners },
               { id: 'output', label: nav.output },
             ]}
           >
@@ -746,8 +678,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               <ColbLabel>{nav.role}</ColbLabel>
               <p className="colb-text">{content.role}</p>
             </section>
-
-            <ColbLabel className="colb-process-label">{nav.process}</ColbLabel>
 
             <section id="motion-videos" className="colb-section">
               <p className="colb-section-label">{nav.motionVideos}</p>
