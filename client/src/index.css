@@ -19,7 +19,7 @@
 }
 
 /* Set by App.jsx for the single frame a theme switch happens in. */
-.theme-switching *,
+.theme-switching *:not(.theme-toggle-btn svg *),
 .theme-switching *::before,
 .theme-switching *::after {
   transition: none !important;

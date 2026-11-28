@@ -1,0 +1,4 @@
+/* Compile only the original registry component's utilities; no page reset. */
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./simple.tsx";
+@custom-variant dark (&:where(.dark, .dark *));

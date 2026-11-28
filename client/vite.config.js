@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import caseItems from './vite-plugin-case-items.js'
 import seo from './vite-plugin-seo.js'
 
@@ -11,6 +12,7 @@ export default defineConfig({
   // so the build output moves to /build/ to keep the two namespaces apart.
   build: { assetsDir: 'build' },
   plugins: [
+    tailwindcss(),
     react(),
     caseItems({
       rootDir: 'public/assets/works',

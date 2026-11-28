@@ -101,13 +101,12 @@ body {
   color: var(--text);
 }
 
-/* Fixed box sized to the larger (sun) icon: the moon is 14px, and letting the
-   button shrink to it made the case-page header 3px shorter on every switch
-   to dark, pulling all the text below up with it. */
+/* Keep the theme button's box fixed while its SVG morphs. */
 .theme-toggle-btn {
   box-sizing: content-box;
   width: 17px;
   height: 17px;
+  font-size: 17px;
   background: none;
   border: none;
   padding: 8px;
@@ -127,16 +126,6 @@ body {
     padding: 12px;
     margin: -12px;
   }
-}
-
-.theme-icon {
-  width: 14px;
-  height: 14px;
-}
-
-.theme-icon-sun {
-  width: 17px;
-  height: 17px;
 }
 
 .music-player {
@@ -296,7 +285,7 @@ body {
   font-family: var(--font-family);
   font-weight: 500;
   font-size: 24px;
-  line-height: 1.4;
+  line-height: 1.3;
   letter-spacing: -0.4px;
   text-wrap: wrap;
   white-space: pre-line;
