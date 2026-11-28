@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import LiquidGlassPanel from './LiquidGlassPanel.jsx'
 
 const TRACKS = [
   {
@@ -20,16 +21,6 @@ const TRACKS = [
     src: '/assets/nirvana-dumb.mp3',
   },
 ]
-
-// Warm the browser cache for every cover as soon as this module loads, so by the
-// time the user opens the menu or switches tracks the images are already decoded
-// instead of popping in.
-if (typeof window !== 'undefined') {
-  TRACKS.forEach((track) => {
-    const img = new Image()
-    img.src = track.icon
-  })
-}
 
 let sharedAudio = null
 function getAudio() {
@@ -108,8 +99,6 @@ function installVideoWatcher() {
   document.addEventListener('volumechange', syncMusicToVideos, true)
 }
 
-const MENU_CLOSE_FALLBACK_MS = 320
-
 export default function MusicPlayer() {
   // 'closed' -> not in DOM. 'entering' -> just mounted, about to transition to open on
   // the next frame. 'open' -> resting open state. 'closing' -> transitioning out.
@@ -129,10 +118,15 @@ export default function MusicPlayer() {
   })
   const wrapRef = useRef(null)
   const menuRef = useRef(null)
-  const closeTimeoutRef = useRef(null)
+  const springRef = useRef({ value: 0, velocity: 0 })
 
   useEffect(() => {
     installVideoWatcher()
+    // Disabled players never mount, so they also never preload music assets.
+    TRACKS.forEach((track) => {
+      const img = new Image()
+      img.src = track.icon
+    })
   }, [])
 
   // Resuming needs a real user gesture (Safari blocks a bare programmatic
@@ -154,7 +148,6 @@ export default function MusicPlayer() {
   }, [])
 
   const openMenu = () => {
-    if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current)
     setMenuPhase('entering')
   }
 
@@ -162,39 +155,49 @@ export default function MusicPlayer() {
     setMenuPhase((phase) => (phase === 'closed' ? 'closed' : 'closing'))
   }
 
-  // Flip 'entering' -> 'open' a couple frames after mount, so the browser commits the
-  // collapsed starting style before the transition to the open state kicks in.
+  // One continuous spring in both directions. Reopening during a close
+  // preserves position and velocity instead of restarting a CSS keyframe.
   useEffect(() => {
-    if (menuPhase !== 'entering') return
-    let raf2 = null
-    const raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => setMenuPhase('open'))
-    })
-    return () => {
-      cancelAnimationFrame(raf1)
-      if (raf2) cancelAnimationFrame(raf2)
+    if (menuPhase === 'closed') {
+      springRef.current = { value: 0, velocity: 0 }
+      return
     }
-  }, [menuPhase])
-
-  // Unmount once the close transition actually finishes, rather than guessing a fixed
-  // delay — a real device under load can run the transition slower or faster than the
-  // CSS duration, and a hardcoded timeout would then unmount too early (visible cutoff)
-  // or leave a stale invisible node too long.
-  useEffect(() => {
-    if (menuPhase !== 'closing') return
     const node = menuRef.current
-    const finish = () => setMenuPhase('closed')
-    closeTimeoutRef.current = setTimeout(finish, MENU_CLOSE_FALLBACK_MS)
-    const onTransitionEnd = (e) => {
-      if (e.target !== node) return
-      clearTimeout(closeTimeoutRef.current)
-      finish()
+    const target = menuPhase === 'closing' ? 0 : 1
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let frame = 0
+    let last = performance.now()
+    const animate = now => {
+      const dt = Math.min(0.033, (now - last) * 0.001)
+      last = now
+      const spring = springRef.current
+      if (reduced) {
+        spring.value = target
+        spring.velocity = 0
+      } else {
+        const acceleration = (target - spring.value) * 170 - spring.velocity * 18
+        spring.velocity += acceleration * dt
+        spring.value += spring.velocity * dt
+      }
+      const p = spring.value
+      const stretch = Math.max(-0.035, Math.min(0.035, spring.velocity * 0.006))
+      node.style.transform = `translate3d(-50%, ${-12 * (1 - p)}px, 0) scale(${0.78 + 0.22 * p + stretch}, ${0.58 + 0.42 * p - stretch})`
+      node.style.opacity = `${Math.min(1, Math.max(0, p))}`
+      if (Math.abs(target - p) < 0.001 && Math.abs(spring.velocity) < 0.01) {
+        spring.value = target
+        spring.velocity = 0
+        if (target === 0) setMenuPhase('closed')
+        else if (menuPhase === 'entering') setMenuPhase('open')
+        if (target === 1) {
+          node.style.transform = 'translate3d(-50%, 0, 0) scale(1, 1)'
+          node.style.opacity = '1'
+        }
+        return
+      }
+      frame = requestAnimationFrame(animate)
     }
-    node?.addEventListener('transitionend', onTransitionEnd)
-    return () => {
-      clearTimeout(closeTimeoutRef.current)
-      node?.removeEventListener('transitionend', onTransitionEnd)
-    }
+    frame = requestAnimationFrame(animate)
+    return () => cancelAnimationFrame(frame)
   }, [menuPhase])
 
   useEffect(() => {
@@ -273,7 +276,8 @@ export default function MusicPlayer() {
       <button
         type="button"
         className="theme-toggle-btn music-toggle-btn"
-        onClick={() => (menuPhase === 'closed' ? openMenu() : closeMenu())}
+        onClick={() => (menuPhase === 'closed' || menuPhase === 'closing' ? openMenu() : closeMenu())}
+        aria-expanded={menuPhase === 'entering' || menuPhase === 'open'}
         aria-label="Toggle music menu"
       >
         <img
@@ -289,6 +293,7 @@ export default function MusicPlayer() {
           ref={menuRef}
           className={`music-menu${menuPhase === 'closing' ? ' is-closing' : menuPhase === 'entering' ? ' is-entering' : ''}`}
         >
+          <LiquidGlassPanel />
           {currentTrack && (
             <button
               type="button"
@@ -303,7 +308,7 @@ export default function MusicPlayer() {
             <button
               key={track.id}
               type="button"
-              className={`music-menu-item${currentId === track.id ? ' active' : ''}`}
+              className="music-menu-item"
               onClick={() => handleSelectTrack(track)}
             >
               <img src={track.icon} alt="" className="music-menu-icon" draggable="false" />

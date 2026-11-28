@@ -24,7 +24,7 @@ const socialLink = (href, label) => (
 
 export const translations = {
   en: {
-    heroText: 'Designing for brands that move fast. Motion, graphics, and everything in between.',
+    heroText: 'Designer focused on digital brands. I work across\nanimation, campaign visuals, and brand assets.',
     followText: (
       <>
         Follow me on {socialLink('https://x.com/glebaagleb', 'X')}, {socialLink('https://t.me/glebaagleb', 'Telegram')}, {socialLink('https://www.behance.net/gleb_diht', 'Behance')}, and {socialLink('https://www.linkedin.com/in/gleb-dihtievsky/', 'LinkedIn')}.
@@ -130,7 +130,7 @@ export const translations = {
     },
   },
   ru: {
-    heroText: 'Дизайн для брендов, которые двигаются быстро. Моушн, графика и всё, что между ними.',
+    heroText: 'Дизайнер цифровых брендов. Создаю анимацию, визуалы для кампаний и материалы бренда.',
     followText: (
       <>
         Следите за мной в {socialLink('https://x.com/glebaagleb', 'X')}, {socialLink('https://t.me/glebaagleb', 'Telegram')}, {socialLink('https://www.behance.net/gleb_diht', 'Behance')} и {socialLink('https://www.linkedin.com/in/gleb-dihtievsky/', 'LinkedIn')}.

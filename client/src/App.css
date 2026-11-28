@@ -34,18 +34,36 @@ body {
   flex-direction: column;
 }
 
-/* Custom cursor */
+/* Custom cursor: the reference's WebGL lens, without either shadow. */
 .custom-cursor {
   position: fixed;
-  width: 12px;
-  height: 12px;
-  background: #FF0000;
+  width: 160px;
+  height: 160px;
+  opacity: 0;
   pointer-events: none;
   z-index: 9999;
   top: 0;
   left: 0;
-  transform: translate3d(-50%, -50%, 0);
   will-change: transform;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.glass-cursor-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glass-cursor-unavailable .custom-cursor {
+  display: none;
+}
+
+.glass-cursor-unavailable body,
+.glass-cursor-unavailable body * {
+  cursor: auto !important;
 }
 
 /* ========== Header ========== */
@@ -164,43 +182,46 @@ body {
   to { transform: rotate3d(0, 0, 1, 360deg); }
 }
 
-/* A transition (not @keyframes) between an open and closed transform/opacity state,
-   so reversing mid-flight (fast taps on mobile) interpolates from the current scale
-   instead of snapping to a hardcoded `from` keyframe. */
+/* Glass is rendered separately so covers and labels stay sharp. */
 .music-menu {
   position: absolute;
   top: calc(100% + 14px);
   left: 50%;
   transform-origin: top center;
-  transform: translate3d(-50%, 0, 0) scale(1, 1);
-  opacity: 1;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(-50%, -12px, 0) scale(0.78, 0.58);
+  opacity: 0;
   will-change: transform, opacity;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  min-width: 200px;
+  min-width: 224px;
+  max-width: calc(100vw - 32px);
   background: var(--bg);
-  border: 1px solid var(--divider);
-  padding: 6px;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  padding: 8px;
   z-index: 20;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.music-menu.is-entering {
-  transform: translate3d(-50%, 0, 0) scale(0.35, 0.15);
-  opacity: 0;
-  transition: none;
+.music-menu.has-liquid-glass {
+  background: transparent;
+  outline: none;
 }
 
-.music-menu.is-closing {
-  transform: translate3d(-50%, 0, 0) scale(0.35, 0.15);
-  opacity: 0;
-  transition: transform 0.26s cubic-bezier(0.4, 0, 1, 1), opacity 0.26s cubic-bezier(0.4, 0, 1, 1);
+.music-glass-canvas {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .music-menu-item {
+  position: relative;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -216,8 +237,7 @@ body {
   transition: color 0.2s, background 0.2s;
 }
 
-.music-menu-item:hover,
-.music-menu-item.active {
+.music-menu-item:hover {
   color: var(--text);
   background: rgba(128, 128, 128, 0.1);
 }
@@ -267,50 +287,26 @@ body {
 
 /* ========== Hero ========== */
 .hero {
-  text-align: center;
-  max-width: 760px;
-}
-
-.hero-signature {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.hero-signature-svg {
-  display: block;
-  width: 140px;
-  height: auto;
-}
-
-.hero-signature-path {
-  fill: #FF0000;
+  text-align: left;
+  max-width: 645px;
 }
 
 .hero-title {
-  /* Deliberately not the brand face. HelveticaNeueCyr's Bold reads badly at
-     46px on macOS and iOS, and its slightly different cap height shifted the
-     .hero-highlight background box off the glyphs it sits behind. */
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-weight: 700;
-  font-size: 46px;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  /* Match felipe.design's introductory text typography. */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.4px;
+  text-wrap: wrap;
+  white-space: pre-line;
   color: var(--text);
   margin: 0;
 }
 
-.hero-highlight {
-  background: var(--text);
-  color: var(--bg);
-  padding: 0.02em 0.08em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-
 .hero-caret {
   display: inline-block;
-  width: 4px;
+  width: 2px;
   height: 0.85em;
   background: var(--text);
   margin-left: 6px;
@@ -1029,25 +1025,7 @@ body {
 
 /* ========== Tablet (768px – 1024px) ========== */
 @media (max-width: 1024px) {
-  /* Touch-style behavior: no custom cursor, native pointers */
-  .custom-cursor {
-    display: none;
-  }
-  body,
-  .page,
-  .home-page,
-  a,
-  span[role="button"] {
-    cursor: auto;
-  }
-  .lang-btn,
-  .footer-email,
-  .footer-cv,
-  .work-folder,
-  .scroll-square{
-    cursor: pointer;
-  }
-
+  /* Cursor visibility is capability-based, including narrow desktop windows. */
   .home-page .home-header {
     padding: 40px 60px 0;
   }
@@ -1095,10 +1073,6 @@ body {
     gap: 10px;
   }
 
-  .hero-title {
-    font-size: 36px;
-  }
-
   .work-folder-icon {
     width: 80px;
     height: 80px;
@@ -1112,6 +1086,14 @@ body {
   .footer-email,
   .footer-cv {
     font-size: 13px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle-btn,
+  .video-mute-btn,
+  .video-link-btn {
+    cursor: none;
   }
 }
 
@@ -1176,10 +1158,6 @@ body {
   }
 
   /* Hero */
-  .hero-title {
-    font-size: 26px;
-  }
-
   /* Experience */
   
 
@@ -1236,7 +1214,4 @@ body {
     padding: 0 16px;
   }
 
-  .hero-title {
-    font-size: 21px;
-  }
 }

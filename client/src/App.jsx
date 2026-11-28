@@ -3,8 +3,9 @@ import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
 import { translations, LANGS } from './translations.jsx'
-import { SIGNATURE_PATH_D, SIGNATURE_VIEWBOX } from './signaturePath.js'
 import MusicPlayer from './MusicPlayer.jsx'
+import { MUSIC_PLAYER_ENABLED } from './features.js'
+import GlassCursor from './GlassCursor.jsx'
 import NotFound from './NotFound.jsx'
 import './App.css'
 
@@ -192,7 +193,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
   useEffect(() => {
     const heroText = t.heroText
     const startDelay = 250
-    const charInterval = 35
+    const charInterval = 28
     let i = 0
     // All three timers are cleared on cleanup: switching language mid-typing
     // used to leave the old interval running next to the new one, so the two
@@ -258,7 +259,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
             </svg>
           )}
         </button>
-        <MusicPlayer />
+        {MUSIC_PLAYER_ENABLED && <MusicPlayer />}
       </div>
       </header>
 
@@ -268,7 +269,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
         <section className="home-section home-section-photo" ref={(el) => { sectionEls.current[0] = el }}>
           <div className="hero">
             <h1 className="hero-title">
-              <span className="hero-highlight">{typed}</span>
+              {typed}
               {caretPhase !== 'hidden' && (
                 <span
                   className={`hero-caret${caretPhase === 'blinking' ? ' is-blinking' : ''}`}
@@ -276,11 +277,6 @@ function HomePage({ theme, setTheme, lang, setLang }) {
                 />
               )}
             </h1>
-            <div className="hero-signature" aria-hidden="true">
-              <svg viewBox={SIGNATURE_VIEWBOX} className="hero-signature-svg">
-                <path d={SIGNATURE_PATH_D} className="hero-signature-path" />
-              </svg>
-            </div>
           </div>
         </section>
 
@@ -343,7 +339,6 @@ function HomePage({ theme, setTheme, lang, setLang }) {
 }
 
 function App() {
-  const cursorRef = useRef(null)
   // Starts from the system setting (index.html has already painted it, so
   // there is no flash) and keeps following it until the visitor picks a theme
   // with the toggle. That pick is not stored: a reload goes back to the system.
@@ -392,33 +387,11 @@ function App() {
     document.documentElement.setAttribute('lang', lang)
   }, [lang])
 
-  useEffect(() => {
-    const cursor = cursorRef.current
-    if (!cursor) return
-    let raf = 0
-    let pendingX = 0
-    let pendingY = 0
-    const onMouseMove = (e) => {
-      pendingX = e.clientX
-      pendingY = e.clientY
-      if (raf) return
-      raf = requestAnimationFrame(() => {
-        raf = 0
-        cursor.style.transform = `translate3d(${pendingX}px, ${pendingY}px, 0) translate(-50%, -50%)`
-      })
-    }
-    window.addEventListener('mousemove', onMouseMove, { passive: true })
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove)
-      if (raf) cancelAnimationFrame(raf)
-    }
-  }, [])
-
   const isHome = location.pathname === '/'
 
   return (
     <>
-      <div className="custom-cursor" ref={cursorRef} />
+      <GlassCursor />
       <div className={`page-transition home-wrap${isHome ? '' : ' is-hidden'}`}>
         <HomePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
       </div>

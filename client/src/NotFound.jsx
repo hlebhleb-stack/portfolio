@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom'
-import { translations } from './translations.jsx'
 import { useEffect, useRef } from 'react'
 
-export default function NotFound({ lang }) {
-  const t = translations[lang]
+export default function NotFound() {
   const faceRef = useRef(null)
   const rafRef = useRef(null)
 

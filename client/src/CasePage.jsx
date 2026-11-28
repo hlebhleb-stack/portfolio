@@ -6,6 +6,7 @@ import mediaSizes from './mediaSizes.generated.json'
 import mediaLinks from './mediaLinks.js'
 import { DOT_PATH_D, DOT_VIEWBOX } from './dotPath.js'
 import MusicPlayer from './MusicPlayer.jsx'
+import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
 
 function VideoItem({ src, alt, priority = false }) {
@@ -572,7 +573,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
             </svg>
           )}
         </button>
-        <MusicPlayer />
+        {MUSIC_PLAYER_ENABLED && <MusicPlayer />}
       </div>
       </header>
 
