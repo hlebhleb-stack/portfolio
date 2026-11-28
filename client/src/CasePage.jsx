@@ -1,4 +1,5 @@
 import { Simple } from './components/ui/simple.tsx'
+import { BounceSidebar } from './components/ui/bounce-sidebar.tsx'
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { translations, LANGS } from './translations.jsx'
@@ -247,28 +248,15 @@ function ColbLabel({ children }) {
   return <p className="colb-section-label">{children}</p>
 }
 
-function ColbNavButton({ id, label, activeId, onNavigate }) {
-  return (
-    <button
-      type="button"
-      className={activeId === id ? 'active' : ''}
-      onClick={() => onNavigate(id)}
-    >
-      {label}
-    </button>
-  )
-}
-
 function ColbSidebar({ navItems, activeId, onNavigate }) {
   return (
-    <nav className="colb-sidebar">
-      <ul className="colb-sidebar-list">
-        {navItems.map((entry) => (
-          <li key={entry.id} className="colb-sidebar-item">
-            <ColbNavButton id={entry.id} label={entry.label} activeId={activeId} onNavigate={onNavigate} />
-          </li>
-        ))}
-      </ul>
+    <nav className="colb-sidebar" aria-label="Case sections">
+      <BounceSidebar
+        dotColor="var(--text)"
+        items={navItems.map((entry) => entry.label)}
+        value={Math.max(0, navItems.findIndex((entry) => entry.id === activeId))}
+        onChange={(index) => onNavigate(navItems[index].id)}
+      />
     </nav>
   )
 }

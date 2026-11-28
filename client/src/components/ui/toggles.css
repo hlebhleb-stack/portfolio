@@ -1,4 +1,10 @@
-/* Compile only the original registry component's utilities; no page reset. */
+/* Compile the registry components' utilities without a page reset. */
+@import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./simple.tsx";
+@source "./bounce-sidebar.tsx";
 @custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-foreground: var(--text);
+}
