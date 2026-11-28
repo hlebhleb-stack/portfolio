@@ -90,8 +90,8 @@ body {
 }
 
 ::selection {
-  background: #FF0000;
-  color: #fff;
+  background-color: Highlight;
+  color: HighlightText;
 }
 
 a {
