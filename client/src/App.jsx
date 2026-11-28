@@ -269,7 +269,14 @@ function HomePage({ theme, setTheme, lang, setLang }) {
         <section className="home-section home-section-photo" ref={(el) => { sectionEls.current[0] = el }}>
           <div className="hero">
             <h1 className="hero-title">
-              {typed}
+              {lang === 'en' ? (
+                <>
+                  <span className="hero-desktop-copy">{typed}</span>
+                  <span className="hero-mobile-copy">{typed.replace(/\n/g, ' ').replace('brands. ', 'brands.\n').replace('campaign ', 'campaign\n')}</span>
+                </>
+              ) : typed.split(/(Дизайнер цифровых|материалы бренда)/g).map((part, index) => (
+                <span key={index} className={index % 2 ? 'hero-phrase' : undefined}>{part}</span>
+              ))}
               {caretPhase !== 'hidden' && (
                 <span
                   className={`hero-caret${caretPhase === 'blinking' ? ' is-blinking' : ''}`}
