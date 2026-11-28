@@ -138,7 +138,7 @@ function VideoItem({ src, alt, priority = false }) {
 const COLB_MOTION_MAIN = '/assets/works/colb-finance/1.mp4'
 // Numbers are the source files, which keep their original numbering even
 // after some were dropped from the case — the gaps are intentional.
-const COLB_MOTION_REST = [2, 3, 4, 5, 7, 12].map(
+const COLB_MOTION_REST = [2, 3, 4, 12].map(
   (n) => `/assets/works/colb-finance/${n}.mp4`
 )
 const COLB_NEW_VIDEOS = ['colbee-prelaunch', 'colbee-launch'].map(
@@ -560,10 +560,9 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               <p className="colb-section-label">{nav.motionVideos}</p>
               <p className="colb-text">{content.motionVideosP1a}{' '}{content.motionVideosP1b}</p>
               <ColbMedia
-                items={[...COLB_MOTION_REST, ...COLB_NEW_VIDEOS].map((src, i) => ({ type: 'video', src, alt: `Colb motion video ${i + 2}` }))}
+                items={[...COLB_NEW_VIDEOS, COLB_MOTION_MAIN, ...COLB_MOTION_REST].map((src, i) => ({ type: 'video', src, alt: src === COLB_MOTION_MAIN ? 'Colb x PancakeSwap video' : `Colb motion video ${i + 1}` }))}
               />
               <p className="colb-text">{content.motionVideosP2}</p>
-              <ColbMedia items={[{ type: 'video', src: COLB_MOTION_MAIN, alt: 'Colb x PancakeSwap video' }]} />
             </section>
 
             <section id="brand-social" className="colb-section">
