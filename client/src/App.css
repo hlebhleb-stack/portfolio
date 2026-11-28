@@ -277,6 +277,7 @@ body {
 /* ========== Hero ========== */
 .hero {
   text-align: left;
+  width: 100%;
   max-width: 645px;
 }
 
@@ -293,13 +294,25 @@ body {
   margin: 0;
 }
 
+@media (min-width: 769px) {
+  .hero {
+    width: fit-content;
+    margin-inline: auto;
+  }
+}
+
+.hero-character {
+  position: relative;
+}
+
 .hero-caret {
-  display: inline-block;
+  position: absolute;
+  left: 100%;
+  top: 0.1em;
   width: 2px;
   height: 0.85em;
   background: var(--text);
   margin-left: 6px;
-  vertical-align: -0.08em;
 }
 
 .hero-mobile-copy {

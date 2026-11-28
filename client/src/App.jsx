@@ -51,6 +51,29 @@ function defaultWorkPosition(i, count) {
   return { x: 50 + offset, y: 50 }
 }
 
+function HeroCopy({ text, count, caretPhase, className }) {
+  const parts = text.split(/(Дизайнер цифровых|материалы бренда)/g)
+  return (
+    <span className={className} aria-hidden="true">
+      {parts.map((part, partIndex) => {
+        const start = parts.slice(0, partIndex).reduce((sum, previous) => sum + previous.length, 0)
+        return (
+          <span key={partIndex} className={partIndex % 2 ? 'hero-phrase' : undefined}>
+            {Array.from(part).map((char, index) => (
+              <span key={index} className="hero-character" style={{ visibility: start + index < count ? 'visible' : 'hidden' }}>
+                {char}
+                {char !== '\n' && start + index === count - 1 && caretPhase !== 'hidden' && (
+                  <span className={`hero-caret${caretPhase === 'blinking' ? ' is-blinking' : ''}`} />
+                )}
+              </span>
+            ))}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
 function HomePage({ theme, setTheme, lang, setLang }) {
   const sectionsRef = useRef(null)
   const location = useLocation()
@@ -260,21 +283,13 @@ function HomePage({ theme, setTheme, lang, setLang }) {
         {/* Section 1 — hero */}
         <section className="home-section home-section-photo" ref={(el) => { sectionEls.current[0] = el }}>
           <div className="hero">
-            <h1 className="hero-title">
+            <h1 className="hero-title" aria-label={t.heroText}>
               {lang === 'en' ? (
                 <>
-                  <span className="hero-desktop-copy">{typed}</span>
-                  <span className="hero-mobile-copy">{typed.replace(/\n/g, ' ').replace('brands. ', 'brands.\n').replace('campaign ', 'campaign\n')}</span>
+                  <HeroCopy className="hero-desktop-copy" text={t.heroText} count={typed.length} caretPhase={caretPhase} />
+                  <HeroCopy className="hero-mobile-copy" text={t.heroText.replace(/\n/g, ' ').replace('brands. ', 'brands.\n').replace('campaign ', 'campaign\n')} count={typed.length} caretPhase={caretPhase} />
                 </>
-              ) : typed.split(/(Дизайнер цифровых|материалы бренда)/g).map((part, index) => (
-                <span key={index} className={index % 2 ? 'hero-phrase' : undefined}>{part}</span>
-              ))}
-              {caretPhase !== 'hidden' && (
-                <span
-                  className={`hero-caret${caretPhase === 'blinking' ? ' is-blinking' : ''}`}
-                  aria-hidden="true"
-                />
-              )}
+              ) : <HeroCopy text={t.heroText} count={typed.length} caretPhase={caretPhase} />}
             </h1>
           </div>
         </section>
