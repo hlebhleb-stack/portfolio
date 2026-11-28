@@ -1,35 +1,6 @@
-@font-face {
-  font-family: 'HelveticaNeueCyr';
-  src: url('/fonts/HelveticaNeueCyr-Roman.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Declared as a range so both `font-weight: 500` (.colb-section-label) and
-   `font-weight: 550` (headings) resolve to Medium. With a bare 550 descriptor
-   a request for 500 falls back to Roman, since CSS weight matching searches
-   downwards first. */
-@font-face {
-  font-family: 'HelveticaNeueCyr';
-  src: url('/fonts/HelveticaNeueCyr-Medium.woff2') format('woff2');
-  font-weight: 500 550;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* .hero-title asks for 700. Without a real Bold face it would resolve to
-   Medium, and the largest line on the site would render a step too light. */
-@font-face {
-  font-family: 'HelveticaNeueCyr';
-  src: url('/fonts/HelveticaNeueCyr-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root,
 [data-theme="light"] {
+  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --bg: #ffffff;
   --text: #000000;
   /* 0.54, not 0.5: the lightest black-on-white that still clears the 4.5:1
@@ -67,7 +38,7 @@ html {
 }
 
 body {
-  font-family: 'HelveticaNeueCyr', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-family: var(--font-family);
   font-weight: 400;
   color: var(--text);
   background: var(--bg);
@@ -76,6 +47,13 @@ body {
   -moz-osx-font-smoothing: grayscale;
   cursor: none;
   width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 @media (max-width: 768px) {

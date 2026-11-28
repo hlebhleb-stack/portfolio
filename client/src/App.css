@@ -293,7 +293,7 @@ body {
 
 .hero-title {
   /* Match felipe.design's introductory text typography. */
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: 24px;
   line-height: 1.4;
