@@ -151,7 +151,7 @@ const COLB_BANNERS = [
   '/assets/works/colb-finance/csepc-banner.jpeg',
 ]
 const COLB_ONE_PAGER = '/assets/works/colb-finance/one-pager-document.png'
-const COLB_GITBOOK = '/assets/works/colb-finance/gitbook-visuals.png'
+const COLB_GITBOOK = '/assets/works/colb-finance/gitbook-csepc.png'
 
 const RE_VIDEOS = Array.from({ length: 5 }, (_, i) => `/assets/works/re-protocol/${i + 1}.mp4`)
 
