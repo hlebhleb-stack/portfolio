@@ -12,6 +12,7 @@
 // and helps Google, which does render.
 
 export const SITE_NAME = 'Gleb Dihtievsky'
+export const TAB_TITLES = { en: SITE_NAME, ru: 'Глеб Дихтиевский' }
 
 export const DEFAULT_OG_IMAGE = '/assets/og/og-default.png'
 

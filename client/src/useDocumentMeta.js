@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { metaForRoute, LOCALES, SITE_NAME } from './siteMeta.js'
+import { metaForRoute, LOCALES, SITE_NAME, TAB_TITLES } from './siteMeta.js'
 
 // The build-time half of this (vite-plugin-seo.js) is what link-preview
 // crawlers read, since none of them run JavaScript. This runtime half covers
@@ -26,7 +26,7 @@ export default function useDocumentMeta(pathname, lang) {
     const url = origin + pathname
     const image = origin + meta.image
 
-    document.title = meta.title
+    document.title = TAB_TITLES[lang] || TAB_TITLES.en
     setMeta('meta[name="description"]', 'content', meta.description)
     setMeta('meta[property="og:title"]', 'content', meta.title)
     setMeta('meta[property="og:description"]', 'content', meta.description)

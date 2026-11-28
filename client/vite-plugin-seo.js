@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { SITE_NAME, ROUTES, LOCALES, metaForRoute } from './src/siteMeta.js'
+import { SITE_NAME, ROUTES, LOCALES, TAB_TITLES, metaForRoute } from './src/siteMeta.js'
 
 // The site is a client-rendered SPA, so a crawler that does not execute
 // JavaScript sees an empty <div id="root">. X, Telegram, Slack, iMessage and
@@ -43,7 +43,7 @@ function seoBlock(route, siteUrl, lang = 'en') {
 
   return [
     '<!--seo-->',
-    `    <title>${title}</title>`,
+    `    <title>${escapeAttr(TAB_TITLES[lang] || TAB_TITLES.en)}</title>`,
     `    <meta name="description" content="${description}" />`,
     `    <link rel="canonical" href="${escapeAttr(url)}" />`,
     '    <meta name="robots" content="index, follow" />',
