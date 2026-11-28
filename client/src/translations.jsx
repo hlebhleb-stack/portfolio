@@ -45,6 +45,7 @@ export const translations = {
           onePager: 'One pager',
           gitbook: 'GitBook',
           brandKit: 'Brand kit',
+          newsletter: 'Email newsletter',
           output: 'Output',
         },
         content: {
@@ -75,6 +76,16 @@ export const translations = {
           brandKit:
             "A Notion-based brand kit built for partners and contractors who need quick access to Colb's visual identity. Covers logos, typography, and core colours in one structured page. The goal was to make it easy to share and self-serve without needing to contact the design team for every basic asset.",
           brandKitLink: 'colb.notion.site/Brandkit',
+          newsletterDesign:
+            'For Colb Private Market Intel, I worked with Tom on the visual design and production of the email newsletter. Tom supplied the editorial copy and technical brief; I developed the layouts in Figma, prepared cover and section visuals, and carried the Colb typography and colour palette into the emails.',
+          newsletterBuild:
+            'I built the newsletter as responsive, table-based HTML with inline styles for import into Brevo, alongside the double opt-in confirmation email. The work included adapting layouts for mobile, preparing PNG assets in place of inline SVG, and refining the hierarchy, charts and calls to action with Tom. Tom handled the Brevo account, hosted assets and sending.',
+          newsletterSubscribe: 'Subscribe to Colb Private Market Intel',
+          selectionNote: (
+            <>
+              This is a collection of my best work, imo. All work can be found on {docLink('https://x.com/ColbFinance', 'Colb’s X')}.
+            </>
+          ),
           output:
             '10+ motion launch videos shipped across token listings and partnership integrations. Content reposted by BNB Chain, PancakeSwap, Ethereum, and Concrete official accounts. A consistent visual system across social, editorial, investor materials, and product documentation, built and maintained from scratch.',
         },
@@ -151,6 +162,7 @@ export const translations = {
           onePager: 'One-pager',
           gitbook: 'GitBook',
           brandKit: 'Бренд-кит',
+          newsletter: 'Email-рассылка',
           output: 'Результат',
         },
         content: {
@@ -181,6 +193,16 @@ export const translations = {
           brandKit:
             'Бренд-кит на Notion для партнёров и подрядчиков, которым нужен быстрый доступ к визуальной айдентике Colb. Логотипы, типографика и основные цвета собраны на одной странице. Идея в том, чтобы можно было взять всё самому, не дёргая дизайн-команду по каждому мелкому активу.',
           brandKitLink: 'colb.notion.site/Brandkit',
+          newsletterDesign:
+            'Для Colb Private Market Intel я работал с Томом над дизайном и подготовкой email-рассылки. Том передавал тексты и техническое задание, а я собирал макеты в Figma, готовил обложки и графику для разделов, переносил типографику и цвета Colb в письма.',
+          newsletterBuild:
+            'Рассылку сверстал адаптивным HTML на таблицах с инлайн-стилями для импорта в Brevo. Также подготовил письмо подтверждения подписки с double opt-in. Адаптировал макеты для мобильных экранов, готовил PNG вместо встроенных SVG и вместе с Томом дорабатывал иерархию текста, графики и кнопки. Аккаунт Brevo, размещение изображений и отправка были на стороне Тома.',
+          newsletterSubscribe: 'Подписаться на Colb Private Market Intel',
+          selectionNote: (
+            <>
+              Здесь собрана коллекция моих лучших работ, imo. Все работы можно посмотреть в {docLink('https://x.com/ColbFinance', 'X Colb')}.
+            </>
+          ),
           output:
             '10+ моушн-видео к запускам, выпущенных для листингов токенов и партнёрских интеграций. Контент репостили официальные аккаунты BNB Chain, PancakeSwap, Ethereum и Concrete. Единая визуальная система для соцсетей, редакционных материалов, инвесторских документов и продуктовой документации, построенная и поддерживаемая с нуля.',
         },

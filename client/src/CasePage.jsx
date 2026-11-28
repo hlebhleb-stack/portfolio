@@ -138,11 +138,13 @@ function VideoItem({ src, alt, priority = false }) {
 const COLB_MOTION_MAIN = '/assets/works/colb-finance/1.mp4'
 // Numbers are the source files, which keep their original numbering even
 // after some were dropped from the case — the gaps are intentional.
-const COLB_MOTION_REST = [2, 3, 4, 5, 7, 8, 10, 12].map(
+const COLB_MOTION_REST = [2, 3, 4, 5, 7, 12].map(
   (n) => `/assets/works/colb-finance/${n}.mp4`
 )
-const COLB_BANNERS = Array.from({ length: 5 }, (_, i) => `/assets/works/colb-finance/${i + 1}.png`)
-const COLB_STORYBOARD = '/assets/works/colb-finance/storyboard-sequence.png'
+const COLB_NEW_VIDEOS = ['colbee-prelaunch', 'colbee-launch'].map(
+  (name) => `/assets/works/colb-finance/${name}.mp4`
+)
+const COLB_BANNERS = [1, 2, 3].map((n) => `/assets/works/colb-finance/${n}.png`)
 const COLB_EXTRA_NEWS = '/assets/works/colb-finance/extra-news-template.png'
 const COLB_ONE_PAGER = '/assets/works/colb-finance/one-pager-document.png'
 const COLB_GITBOOK = '/assets/works/colb-finance/gitbook-visuals.png'
@@ -531,7 +533,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'output']}
+            sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'newsletter', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
@@ -540,6 +542,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               { id: 'one-pager', label: nav.onePager },
               { id: 'gitbook', label: nav.gitbook },
               { id: 'brand-kit', label: nav.brandKit },
+              { id: 'newsletter', label: nav.newsletter },
               { id: 'output', label: nav.output },
             ]}
           >
@@ -556,10 +559,9 @@ function CasePage({ theme, setTheme, lang, setLang }) {
             <section id="motion-videos" className="colb-section">
               <p className="colb-section-label">{nav.motionVideos}</p>
               <p className="colb-text">{content.motionVideosP1a}</p>
-              <ColbMedia items={[{ type: 'image', src: COLB_STORYBOARD, alt: 'Colb storyboard sequence' }]} />
               <p className="colb-text">{content.motionVideosP1b}</p>
               <ColbMedia
-                items={COLB_MOTION_REST.map((src, i) => ({ type: 'video', src, alt: `Colb motion video ${i + 2}` }))}
+                items={[...COLB_MOTION_REST, ...COLB_NEW_VIDEOS].map((src, i) => ({ type: 'video', src, alt: `Colb motion video ${i + 2}` }))}
               />
               <p className="colb-text">{content.motionVideosP2}</p>
               <ColbMedia items={[{ type: 'video', src: COLB_MOTION_MAIN, alt: 'Colb x PancakeSwap video' }]} />
@@ -608,9 +610,17 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               </a>
             </section>
 
+            <section id="newsletter" className="colb-section">
+              <ColbLabel>{nav.newsletter}</ColbLabel>
+              <p className="colb-text">{content.newsletterDesign}</p>
+              <p className="colb-text">{content.newsletterBuild}</p>
+              <a href="https://www.colb.finance/newsletter" target="_blank" rel="noopener noreferrer" className="colb-inline-link colb-gitbook-link">{content.newsletterSubscribe}</a>
+            </section>
+
             <section id="output" className="colb-section">
               <ColbLabel>{nav.output}</ColbLabel>
               <p className="colb-text">{content.output}</p>
+              <p className="colb-text">{content.selectionNote}</p>
             </section>
           </ColbCaseBody>
         )
