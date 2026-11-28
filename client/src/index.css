@@ -56,6 +56,23 @@ textarea {
   font-family: inherit;
 }
 
+.system-cursor,
+.system-cursor body,
+.system-cursor body * {
+  cursor: auto !important;
+}
+
+.system-cursor a[href],
+.system-cursor a[href] *,
+.system-cursor button,
+.system-cursor button *,
+.system-cursor [role="button"],
+.system-cursor [role="button"] *,
+.system-cursor select,
+.system-cursor summary {
+  cursor: pointer !important;
+}
+
 @media (max-width: 768px) {
   html {
     overflow-x: clip;

@@ -4,7 +4,7 @@ import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
 import { translations, LANGS } from './translations.jsx'
 import MusicPlayer from './MusicPlayer.jsx'
-import { MUSIC_PLAYER_ENABLED } from './features.js'
+import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED } from './features.js'
 import GlassCursor from './GlassCursor.jsx'
 import NotFound from './NotFound.jsx'
 import './App.css'
@@ -346,6 +346,10 @@ function HomePage({ theme, setTheme, lang, setLang }) {
 }
 
 function App() {
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('system-cursor', !LIQUID_GLASS_CURSOR_ENABLED)
+    return () => document.documentElement.classList.remove('system-cursor')
+  }, [])
   // Starts from the system setting (index.html has already painted it, so
   // there is no flash) and keeps following it until the visitor picks a theme
   // with the toggle. That pick is not stored: a reload goes back to the system.
@@ -398,7 +402,7 @@ function App() {
 
   return (
     <>
-      <GlassCursor />
+      {LIQUID_GLASS_CURSOR_ENABLED && <GlassCursor />}
       <div className={`page-transition home-wrap${isHome ? '' : ' is-hidden'}`}>
         <HomePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
       </div>
