@@ -5,7 +5,7 @@ import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
 import { translations, LANGS } from './translations.jsx'
 import MusicPlayer from './MusicPlayer.jsx'
-import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED } from './features.js'
+import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED, SECTION_INDICATORS_ENABLED } from './features.js'
 import GlassCursor from './GlassCursor.jsx'
 import NotFound from './NotFound.jsx'
 import './App.css'
@@ -316,7 +316,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
       </main>
 
       {/* Section indicator (fixed, left) */}
-      <nav className="scroll-squares" aria-label="Sections">
+      {SECTION_INDICATORS_ENABLED && <nav className="scroll-squares" aria-label="Sections">
         {[0, 1, 2].map((i) => (
           <button
             key={i}
@@ -327,7 +327,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
             aria-current={activeSection === i ? 'true' : undefined}
           />
         ))}
-      </nav>
+      </nav>}
 
       {/* Footer (fixed) */}
       <footer className="footer home-footer">
