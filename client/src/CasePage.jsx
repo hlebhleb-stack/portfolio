@@ -564,7 +564,11 @@ function CasePage({ theme, setTheme, lang, setLang }) {
               <p className="colb-section-label">{nav.motionVideos}</p>
               <p className="colb-text">{content.motionVideosP1a}{' '}{content.motionVideosP1b}</p>
               <ColbMedia
-                items={[...COLB_NEW_VIDEOS, COLB_MOTION_MAIN, ...COLB_MOTION_REST].map((src, i) => ({ type: 'video', src, alt: src === COLB_MOTION_MAIN ? 'Colb x PancakeSwap video' : `Colb motion video ${i + 1}` }))}
+                items={COLB_NEW_VIDEOS.map((src, i) => ({ type: 'video', src, alt: `Colbee launch video ${i + 1}` }))}
+              />
+              <p className="colb-text">{content.colbeeLaunch}</p>
+              <ColbMedia
+                items={[COLB_MOTION_MAIN, ...COLB_MOTION_REST].map((src, i) => ({ type: 'video', src, alt: src === COLB_MOTION_MAIN ? 'Colb x PancakeSwap video' : `Colb motion video ${i + 3}` }))}
               />
               <p className="colb-text">{content.motionVideosP2}</p>
             </section>

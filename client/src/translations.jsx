@@ -62,6 +62,8 @@ export const translations = {
               Sound design came before the music track, finding the right effects sometimes took as long as the edit itself. Launch videos are fast and energetic by default. I stayed close to the Colb brand guidelines on type, colour and motion language, but the pacing, the cuts and the sound decisions were mine. The rest of the motion videos are on {docLink('https://x.com/ColbFinance', 'Colb')}’s X.
             </>
           ),
+          colbeeLaunch:
+            'The Colbee launch videos are among my favourites. They took a huge amount of work and ten rounds of revisions, refining the pacing, visuals and sound until everything felt right. I’m especially happy with how the final videos capture the visual style and mood we wanted to convey.',
           motionVideosP2:
             'The CSPX x PancakeSwap video stands out. Instead of a screen recording I rebuilt the swap interface from scratch in After Effects and animated the full transaction flow as a product interaction. Getting the UI details right made the difference between something produced and something that actually communicates how the product works.',
           extraNews:
@@ -79,8 +81,11 @@ export const translations = {
           brandKit:
             "A Notion-based brand kit built for partners and contractors who need quick access to Colb's visual identity. Covers logos, typography, and core colours in one structured page. The goal was to make it easy to share and self-serve without needing to contact the design team for every basic asset.",
           brandKitLink: 'colb.notion.site/Brandkit',
-          newsletterDesign:
-            'For Colb Private Market Intel, I worked with Tom on the visual design and production of the email newsletter. Tom supplied the editorial copy and technical brief; I developed the layouts in Figma, prepared cover and section visuals, and carried the Colb typography and colour palette into the emails.',
+          newsletterDesign: (
+            <>
+              For Colb Private Market Intel, I worked with {docLink('https://www.linkedin.com/in/thomas-mclaughlin-880270215/', 'Tom')}, Colb’s Ecosystem Lead, on the visual design and production of the email newsletter. Tom supplied the editorial copy and technical brief; I developed the layouts in Figma, prepared cover and section visuals, and carried the Colb typography and colour palette into the emails.
+            </>
+          ),
           newsletterBuild:
             'I built the newsletter as responsive, table-based HTML with inline styles for import into Brevo, alongside the double opt-in confirmation email. The work included adapting layouts for mobile, preparing PNG assets in place of inline SVG, and refining the hierarchy, charts and calls to action with Tom. Tom handled the Brevo account, hosted assets and sending.',
           newsletterSubscribe: 'Subscribe to Colb Private Market Intel',
@@ -182,6 +187,8 @@ export const translations = {
               Саунд-дизайн шёл раньше музыкального трека: подобрать нужные эффекты иногда занимало не меньше времени, чем сам монтаж. Видео к запускам всегда быстрые и энергичные. Я держался брендбука Colb по шрифтам, цвету и языку движения, но темп, монтаж и звук были моим решением. Остальные моушн-видео можно посмотреть в X у {docLink('https://x.com/ColbFinance', 'Colb')}.
             </>
           ),
+          colbeeLaunch:
+            'Видео к запуску Colbee — одни из моих любимых. За ними огромный объём работы и десять раундов правок: мы дорабатывали темп, визуал и звук, пока всё не сложилось. Особенно доволен тем, как итоговые ролики передают визуальный стиль и настроение, к которым мы стремились.',
           motionVideosP2:
             'Отдельно стоит видео CSPX x PancakeSwap. Вместо записи экрана я с нуля пересобрал интерфейс свопа в After Effects и анимировал весь флоу транзакции как реальное взаимодействие с продуктом. Именно точность в деталях интерфейса отличает ролик, который просто снят, от того, который реально объясняет, как работает продукт.',
           extraNews:
@@ -199,8 +206,11 @@ export const translations = {
           brandKit:
             'Бренд-кит на Notion для партнёров и подрядчиков, которым нужен быстрый доступ к визуальной айдентике Colb. Логотипы, типографика и основные цвета собраны на одной странице. Идея в том, чтобы можно было взять всё самому, не дёргая дизайн-команду по каждому мелкому активу.',
           brandKitLink: 'colb.notion.site/Brandkit',
-          newsletterDesign:
-            'Для Colb Private Market Intel я работал с Томом над дизайном и подготовкой email-рассылки. Том передавал тексты и техническое задание, а я собирал макеты в Figma, готовил обложки и графику для разделов, переносил типографику и цвета Colb в письма.',
+          newsletterDesign: (
+            <>
+              Для Colb Private Market Intel я работал с {docLink('https://www.linkedin.com/in/thomas-mclaughlin-880270215/', 'Томом')}, Ecosystem Lead в Colb, над дизайном и подготовкой email-рассылки. Том передавал тексты и техническое задание, а я собирал макеты в Figma, готовил обложки и графику для разделов, переносил типографику и цвета Colb в письма.
+            </>
+          ),
           newsletterBuild:
             'Рассылку сверстал адаптивным HTML на таблицах с инлайн-стилями для импорта в Brevo. Также подготовил письмо подтверждения подписки с double opt-in. Адаптировал макеты для мобильных экранов, готовил PNG вместо встроенных SVG и вместе с Томом дорабатывал иерархию текста, графики и кнопки. Аккаунт Brevo, размещение изображений и отправка были на стороне Тома.',
           newsletterSubscribe: 'Подписаться на Colb Private Market Intel',
