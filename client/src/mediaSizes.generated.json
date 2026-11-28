@@ -12,8 +12,8 @@
     1200
   ],
   "/assets/works/colb-finance/12.mp4": [
-    1280,
-    720
+    1920,
+    1080
   ],
   "/assets/works/colb-finance/2.mp4": [
     960,
@@ -24,16 +24,16 @@
     1080
   ],
   "/assets/works/colb-finance/3.mp4": [
-    960,
-    1200
+    1080,
+    1350
   ],
   "/assets/works/colb-finance/3.png": [
     3840,
     2160
   ],
   "/assets/works/colb-finance/4.mp4": [
-    1280,
-    720
+    1920,
+    1080
   ],
   "/assets/works/colb-finance/4.png": [
     1080,
@@ -55,6 +55,10 @@
     1280,
     720
   ],
+  "/assets/works/colb-finance/canp-split-banner.jpeg": [
+    3840,
+    2160
+  ],
   "/assets/works/colb-finance/colbee-launch.mp4": [
     1920,
     1080
@@ -63,13 +67,21 @@
     1920,
     1080
   ],
+  "/assets/works/colb-finance/csepc-banner.jpeg": [
+    2160,
+    2160
+  ],
   "/assets/works/colb-finance/extra-news-template.png": [
     2924,
     1216
   ],
   "/assets/works/colb-finance/gitbook-visuals.png": [
     3024,
-    1246
+    1736
+  ],
+  "/assets/works/colb-finance/meet-colbee.jpg": [
+    3840,
+    2160
   ],
   "/assets/works/colb-finance/one-pager-document.png": [
     1785,
@@ -80,24 +92,24 @@
     1202
   ],
   "/assets/works/re-protocol/1.mp4": [
-    960,
-    540
+    1280,
+    720
   ],
   "/assets/works/re-protocol/2.mp4": [
     1280,
     720
   ],
   "/assets/works/re-protocol/3.mp4": [
-    960,
-    540
+    1280,
+    720
   ],
   "/assets/works/re-protocol/4.mp4": [
-    960,
-    540
+    1280,
+    720
   ],
   "/assets/works/re-protocol/5.mp4": [
-    960,
-    540
+    1920,
+    1080
   ],
   "/assets/works/sova-labs/1.mp4": [
     1280,

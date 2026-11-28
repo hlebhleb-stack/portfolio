@@ -66,6 +66,9 @@ export const translations = {
             'The CSPX x PancakeSwap video stands out. Instead of a screen recording I rebuilt the swap interface from scratch in After Effects and animated the full transaction flow as a product interaction. Getting the UI details right made the difference between something produced and something that actually communicates how the product works.',
           extraNews:
             'Extra News banners run across three formats: Instagram, X, and LinkedIn. I built a template system in Figma and After Effects so the production is fast, finding the right photo and updating the copy is the actual work. Each format has its own template, each channel gets the right dimensions and layout without rebuilding from scratch every time.',
+          extraNewsLink: (
+            <>See the Extra News banners on {docLink('https://www.instagram.com/colbfinance/', 'Colb’s Instagram')}.</>
+          ),
           editorial:
             'Editorial graphics are different. Each one gets its own visual approach based on what the content is about. The goal is for the image to carry meaning, not just frame the text.',
           onePager:
@@ -183,6 +186,9 @@ export const translations = {
             'Отдельно стоит видео CSPX x PancakeSwap. Вместо записи экрана я с нуля пересобрал интерфейс свопа в After Effects и анимировал весь флоу транзакции как реальное взаимодействие с продуктом. Именно точность в деталях интерфейса отличает ролик, который просто снят, от того, который реально объясняет, как работает продукт.',
           extraNews:
             'Баннеры Extra News выходят в трёх форматах: Instagram, X и LinkedIn. Я собрал шаблонную систему в Figma и After Effects, чтобы производство шло быстро: реальная работа в том, чтобы найти нужное фото и обновить текст. У каждого формата свой шаблон, и каждый канал получает нужные пропорции и раскладку без пересборки с нуля.',
+          extraNewsLink: (
+            <>Баннеры Extra News можно посмотреть в {docLink('https://www.instagram.com/colbfinance/', 'Instagram Colb')}.</>
+          ),
           editorial:
             'С редакционной графикой иначе. У каждой свой визуальный подход в зависимости от темы контента. Цель в том, чтобы изображение несло смысл, а не просто обрамляло текст.',
           onePager:

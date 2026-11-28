@@ -138,14 +138,18 @@ function VideoItem({ src, alt, priority = false }) {
 const COLB_MOTION_MAIN = '/assets/works/colb-finance/1.mp4'
 // Numbers are the source files, which keep their original numbering even
 // after some were dropped from the case — the gaps are intentional.
-const COLB_MOTION_REST = [2, 3, 4, 12].map(
+const COLB_MOTION_REST = [3, 4, 12].map(
   (n) => `/assets/works/colb-finance/${n}.mp4`
 )
 const COLB_NEW_VIDEOS = ['colbee-prelaunch', 'colbee-launch'].map(
   (name) => `/assets/works/colb-finance/${name}.mp4`
 )
-const COLB_BANNERS = [1, 2, 3].map((n) => `/assets/works/colb-finance/${n}.png`)
-const COLB_EXTRA_NEWS = '/assets/works/colb-finance/extra-news-template.png'
+const COLB_BANNERS = [
+  '/assets/works/colb-finance/1.png',
+  '/assets/works/colb-finance/meet-colbee.jpg',
+  '/assets/works/colb-finance/canp-split-banner.jpeg',
+  '/assets/works/colb-finance/csepc-banner.jpeg',
+]
 const COLB_ONE_PAGER = '/assets/works/colb-finance/one-pager-document.png'
 const COLB_GITBOOK = '/assets/works/colb-finance/gitbook-visuals.png'
 
@@ -568,7 +572,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
             <section id="brand-social" className="colb-section">
               <p className="colb-section-label">{nav.brandSocial}</p>
               <p className="colb-text">{content.extraNews}</p>
-              <ColbMedia items={[{ type: 'image', src: COLB_EXTRA_NEWS, alt: 'Extra News banner template' }]} />
+              <p className="colb-text">{content.extraNewsLink}</p>
               <p className="colb-text">{content.editorial}</p>
               <ColbMedia
                 items={COLB_BANNERS.map((src, i) => ({ type: 'image', src, alt: `Colb editorial banner ${i + 1}` }))}

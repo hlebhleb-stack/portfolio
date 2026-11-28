@@ -22,7 +22,9 @@ export default {
   // to balance total column height instead.
   '/assets/works/colb-finance/1.png': 1,
   '/assets/works/colb-finance/2.png': 1,
+  '/assets/works/colb-finance/meet-colbee.jpg': 1,
   '/assets/works/colb-finance/3.png': 2,
+  '/assets/works/colb-finance/canp-split-banner.jpeg': 2,
   '/assets/works/colb-finance/4.png': 2,
   '/assets/works/colb-finance/5.png': 2,
 }
