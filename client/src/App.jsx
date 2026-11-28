@@ -308,7 +308,10 @@ function HomePage({ theme, setTheme, lang, setLang }) {
 
         {/* Section 3 — socials */}
         <section className="home-section home-section-socials" id="links" ref={(el) => { sectionEls.current[2] = el }}>
-          <p className="home-follow-text">{t.followText}</p>
+          <div className="home-social-portrait">
+            <img className="home-social-photo" src="/assets/social-photo.jpg" alt={lang === 'ru' ? 'Глеб Дихтиевский' : 'Gleb Dihtievsky'} width="3130" height="2075" decoding="async" />
+            <p className="home-follow-text">{t.followText}</p>
+          </div>
         </section>
       </main>
 
