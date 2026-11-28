@@ -22,7 +22,7 @@ export default {
   // Colb banners
   '/assets/works/colb-finance/meet-colbee.jpg': 'https://x.com/ColbFinance/status/2123408112430276901',
   '/assets/works/colb-finance/canp-split-banner.jpeg': 'https://x.com/ColbFinance/status/2114732333370913198',
-  '/assets/works/colb-finance/csepc-banner.jpeg': 'https://x.com/ColbFinance/status/2114732333370913198',
+  '/assets/works/colb-finance/csepc-banner.jpeg': 'https://x.com/ColbFinance/status/2091892668850676055',
   '/assets/works/colb-finance/1.png': 'https://x.com/ColbFinance/status/2065817009552581096',
   '/assets/works/colb-finance/2.png': 'https://x.com/ColbFinance/status/2045218223402942811',
   '/assets/works/colb-finance/3.png': 'https://x.com/ColbFinance/status/2065479950258274592',
