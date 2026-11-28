@@ -141,7 +141,7 @@ const COLB_MOTION_MAIN = '/assets/works/colb-finance/1.mp4'
 const COLB_MOTION_REST = [3, 4, 12].map(
   (n) => `/assets/works/colb-finance/${n}.mp4`
 )
-const COLB_NEW_VIDEOS = ['colbee-prelaunch', 'colbee-launch'].map(
+const COLB_NEW_VIDEOS = ['horizontal', 'colbee-launch'].map(
   (name) => `/assets/works/colb-finance/${name}.mp4`
 )
 const COLB_BANNERS = [
