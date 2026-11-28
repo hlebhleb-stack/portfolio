@@ -306,7 +306,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
                   onPointerCancel={handleWorkPointerUp}
                   onClick={handleWorkClick}
                 >
-                  <img src="/assets/folder-ios.png" alt="" className="work-folder-icon" draggable="false" />
+                  <img src="/assets/folder-ios.png?v=blue" alt="" className="work-folder-icon" draggable="false" />
                   <span className="work-folder-label">{work.company}</span>
                 </Link>
               )
