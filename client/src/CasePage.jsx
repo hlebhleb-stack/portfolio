@@ -1,7 +1,7 @@
 import { Simple } from './components/ui/simple.tsx'
 import { BounceSidebar } from './components/ui/bounce-sidebar.tsx'
 import React, { useEffect, useRef, useState } from 'react'
-import { useParams, useNavigate, useLocation } from 'react-router-dom'
+import { Link, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { translations, LANGS } from './translations.jsx'
 import columnOverrides from './caseItemsColumns.js'
 import mediaSizes from './mediaSizes.generated.json'
@@ -283,7 +283,11 @@ function ColbSidebar({ navItems, activeId, onNavigate }) {
   )
 }
 
-function ColbCaseBody({ sectionIds, navItems, children }) {
+function ColbCaseBody({ sectionIds, navItems, children, lang }) {
+  const { slug } = useParams()
+  const caseIndex = CASE_ORDER.indexOf(slug)
+  const previous = CASE_ORDER[(caseIndex + CASE_ORDER.length - 1) % CASE_ORDER.length]
+  const next = CASE_ORDER[(caseIndex + 1) % CASE_ORDER.length]
   const contentRef = useRef(null)
   const spacerRef = useRef(null)
   const pickedRef = useRef(null)
@@ -377,6 +381,10 @@ function ColbCaseBody({ sectionIds, navItems, children }) {
       <ColbSidebar navItems={navItems} activeId={activeId} onNavigate={handleNavigate} />
       <div className="colb-content">
         {children}
+        <nav className="case-pagination" aria-label={lang === 'ru' ? 'Другие кейсы' : 'Other cases'}>
+          <Link to={`/case/${previous}`} rel="prev">{lang === 'ru' ? 'Пред' : 'Prev'}</Link>
+          <Link to={`/case/${next}`} rel="next">{lang === 'ru' ? 'Некст' : 'Next'}</Link>
+        </nav>
         <div ref={spacerRef} aria-hidden="true" />
       </div>
     </div>
@@ -539,6 +547,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
+            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'newsletter', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
@@ -639,6 +648,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
+            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
@@ -678,6 +688,7 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
+            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'banners', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
