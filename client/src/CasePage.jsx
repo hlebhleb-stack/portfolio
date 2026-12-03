@@ -113,6 +113,14 @@ function VideoItem({ src, alt }) {
   return (
     <>
       <span ref={sentinelRef} style={{ display: 'none' }} aria-hidden="true" />
+      <img
+        className="video-poster"
+        src={mediaDelivery[src.replace(/\.mp4$/, '.poster.webp')] || src.replace(/\.mp4$/, '.poster.webp')}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        onLoad={(e) => e.target.parentElement.classList.add('loaded')}
+      />
       {hasMounted && (
         <video
           ref={videoRef}
@@ -123,8 +131,7 @@ function VideoItem({ src, alt }) {
           playsInline
           preload="auto"
           aria-label={alt}
-          onLoadedData={(e) => e.target.parentElement.classList.add('loaded')}
-          onLoadedMetadata={(e) => e.target.parentElement.classList.add('loaded')}
+          onLoadedData={(e) => e.target.parentElement.classList.add('loaded', 'video-ready')}
           onClick={toggleMute}
         />
       )}

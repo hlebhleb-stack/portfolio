@@ -821,7 +821,6 @@ body {
 
 .colb-media-item {
   overflow: hidden;
-  background: var(--divider);
   position: relative;
 }
 
@@ -834,8 +833,22 @@ body {
 }
 
 .colb-media-item.loaded img,
-.colb-media-item.loaded video {
+.colb-media-item.video-ready video {
   opacity: 1;
+}
+
+.colb-media-item video {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
+
+.colb-media-item .video-poster {
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: none;
 }
 
 .colb-media-item .video-mute-btn,
