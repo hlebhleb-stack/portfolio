@@ -844,13 +844,6 @@ body {
   object-fit: contain;
 }
 
-.colb-media-item .video-poster {
-  height: 100%;
-  object-fit: contain;
-  pointer-events: none;
-  transition: none;
-}
-
 .colb-media-item .video-mute-btn,
 .colb-media-item .video-link-btn {
   opacity: 0;
