@@ -6,44 +6,59 @@ import { translations, LANGS } from './translations.jsx'
 import columnOverrides from './caseItemsColumns.js'
 import mediaSizes from './mediaSizes.generated.json'
 import mediaLinks from './mediaLinks.js'
+import mediaDelivery from 'virtual:case-delivery'
 import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
 
-function VideoItem({ src, alt, priority = false }) {
+function VideoItem({ src, alt }) {
   const videoRef = useRef(null)
   const sentinelRef = useRef(null)
+  const inViewRef = useRef(false)
   const [muted, setMuted] = useState(true)
-  // Priority videos mount immediately so they start downloading on the
-  // first paint instead of waiting for the IntersectionObserver tick.
-  const [hasMounted, setHasMounted] = useState(priority || typeof IntersectionObserver === 'undefined')
+  // Only nearby videos compete for bandwidth; playback remains viewport-only.
+  const [hasMounted, setHasMounted] = useState(typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
-    // Priority videos opt out of the observer — they are always mounted
-    // and the browser handles pause/play via the autoplay/visibility
-    // policy on its own.
-    if (priority) return
     if (typeof IntersectionObserver === 'undefined') return
     const parent = sentinelRef.current?.parentElement
     if (!parent) return
-    const io = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       ([entry]) => {
-        const v = videoRef.current
         if (entry.isIntersecting) {
           setHasMounted(true)
-          if (v && v.paused) {
-            const p = v.play()
-            if (p && typeof p.catch === 'function') p.catch(() => {})
-          }
-        } else if (v) {
-          v.pause()
+          loadObserver.disconnect()
         }
       },
-      { rootMargin: '800px 0px' }
+      { rootMargin: '600px 0px' }
     )
-    io.observe(parent)
-    return () => io.disconnect()
-  }, [priority])
+    const syncPlayback = () => {
+      const video = videoRef.current
+      if (!video) return
+      if (inViewRef.current && !document.hidden) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    }
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        inViewRef.current = entry.isIntersecting
+        syncPlayback()
+      },
+      { threshold: 0 }
+    )
+    loadObserver.observe(parent)
+    playObserver.observe(parent)
+    parent.addEventListener('loadeddata', syncPlayback, true)
+    document.addEventListener('visibilitychange', syncPlayback)
+    return () => {
+      loadObserver.disconnect()
+      playObserver.disconnect()
+      parent.removeEventListener('loadeddata', syncPlayback, true)
+      document.removeEventListener('visibilitychange', syncPlayback)
+    }
+  }, [])
 
   useEffect(() => {
     const onOtherUnmuted = (e) => {
@@ -101,12 +116,12 @@ function VideoItem({ src, alt, priority = false }) {
       {hasMounted && (
         <video
           ref={videoRef}
-          src={src}
-          autoPlay
+          src={mediaDelivery[src] || src}
+          autoPlay={typeof IntersectionObserver === 'undefined'}
           muted
           loop
           playsInline
-          preload={priority ? "auto" : "metadata"}
+          preload="auto"
           aria-label={alt}
           onLoadedData={(e) => e.target.parentElement.classList.add('loaded')}
           onLoadedMetadata={(e) => e.target.parentElement.classList.add('loaded')}
@@ -181,7 +196,7 @@ function ColbMediaItem({ item, priority, order }) {
         <VideoItem src={item.src} alt={item.alt} priority={priority} />
       ) : (
         <img
-          src={item.src}
+          src={mediaDelivery[item.src] || item.src}
           alt={item.alt}
           decoding="async"
           loading="lazy"
