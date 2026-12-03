@@ -1,7 +1,7 @@
 import { Simple } from './components/ui/simple.tsx'
 import { BounceSidebar } from './components/ui/bounce-sidebar.tsx'
 import React, { useEffect, useRef, useState } from 'react'
-import { Link, useParams, useNavigate, useLocation } from 'react-router-dom'
+import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { translations, LANGS } from './translations.jsx'
 import columnOverrides from './caseItemsColumns.js'
 import mediaSizes from './mediaSizes.generated.json'
@@ -12,12 +12,13 @@ import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
 
 function VideoItem({ src, alt }) {
+  const firstInCase = ['/assets/works/colb-finance/horizontal.mp4', '/assets/works/re-protocol/1.mp4', '/assets/works/sova-labs/1.mp4'].includes(src)
   const videoRef = useRef(null)
   const sentinelRef = useRef(null)
   const inViewRef = useRef(false)
   const [muted, setMuted] = useState(true)
   // Only nearby videos compete for bandwidth; playback remains viewport-only.
-  const [hasMounted, setHasMounted] = useState(typeof IntersectionObserver === 'undefined')
+  const [hasMounted, setHasMounted] = useState(firstInCase || typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return
@@ -36,6 +37,7 @@ function VideoItem({ src, alt }) {
       const video = videoRef.current
       if (!video) return
       if (inViewRef.current && !document.hidden) {
+        video.preload = 'auto'
         video.play().catch(() => {})
       } else {
         video.pause()
@@ -51,11 +53,13 @@ function VideoItem({ src, alt }) {
     loadObserver.observe(parent)
     playObserver.observe(parent)
     parent.addEventListener('loadeddata', syncPlayback, true)
+    parent.addEventListener('loadedmetadata', syncPlayback, true)
     document.addEventListener('visibilitychange', syncPlayback)
     return () => {
       loadObserver.disconnect()
       playObserver.disconnect()
       parent.removeEventListener('loadeddata', syncPlayback, true)
+      parent.removeEventListener('loadedmetadata', syncPlayback, true)
       document.removeEventListener('visibilitychange', syncPlayback)
     }
   }, [])
@@ -129,7 +133,7 @@ function VideoItem({ src, alt }) {
           muted
           loop
           playsInline
-          preload="auto"
+          preload={firstInCase ? 'auto' : 'metadata'}
           aria-label={alt}
           onLoadedData={(e) => e.target.parentElement.classList.add('loaded', 'video-ready')}
           onClick={toggleMute}
@@ -283,11 +287,7 @@ function ColbSidebar({ navItems, activeId, onNavigate }) {
   )
 }
 
-function ColbCaseBody({ sectionIds, navItems, children, lang }) {
-  const { slug } = useParams()
-  const caseIndex = CASE_ORDER.indexOf(slug)
-  const previous = CASE_ORDER[(caseIndex + CASE_ORDER.length - 1) % CASE_ORDER.length]
-  const next = CASE_ORDER[(caseIndex + 1) % CASE_ORDER.length]
+function ColbCaseBody({ sectionIds, navItems, children }) {
   const contentRef = useRef(null)
   const spacerRef = useRef(null)
   const pickedRef = useRef(null)
@@ -381,10 +381,6 @@ function ColbCaseBody({ sectionIds, navItems, children, lang }) {
       <ColbSidebar navItems={navItems} activeId={activeId} onNavigate={handleNavigate} />
       <div className="colb-content">
         {children}
-        <nav className="case-pagination" aria-label={lang === 'ru' ? 'Другие кейсы' : 'Other cases'}>
-          <Link to={`/case/${previous}`} rel="prev">{lang === 'ru' ? 'Пред' : 'Prev'}</Link>
-          <Link to={`/case/${next}`} rel="next">{lang === 'ru' ? 'Некст' : 'Next'}</Link>
-        </nav>
         <div ref={spacerRef} aria-hidden="true" />
       </div>
     </div>
@@ -547,7 +543,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'newsletter', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
@@ -648,7 +643,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
@@ -688,7 +682,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            lang={lang}
             sectionIds={['context', 'role', 'motion-videos', 'banners', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
