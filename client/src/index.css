@@ -25,6 +25,45 @@
   transition: none !important;
 }
 
+/* Fade the whole recoloured scene together, including gradient edge bands,
+   rather than letting individual elements switch at different speeds. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Keep the original Toggles.dev SVG morph live instead of flattening the
+   button into the outgoing page screenshot. Only the visible header is named. */
+.home-wrap:not(.is-hidden) .theme-toggle-btn,
+.page > .header .theme-toggle-btn {
+  view-transition-name: theme-toggle;
+}
+
+::view-transition-group(theme-toggle) {
+  animation: none;
+}
+
+::view-transition-old(theme-toggle) {
+  display: none;
+}
+
+::view-transition-new(theme-toggle) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
 *,
 *::before,
 *::after {

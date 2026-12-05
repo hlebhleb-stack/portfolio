@@ -1,5 +1,6 @@
 import { Simple } from './components/ui/simple.tsx'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
@@ -351,8 +352,23 @@ function App() {
   // there is no flash) and keeps following it until the visitor picks a theme
   // with the toggle. That pick is not stored: a reload goes back to the system.
   const [theme, setThemeState] = useState('light')
+  const themeTransitionRef = useRef(null)
   const setTheme = (next) => {
-    setThemeState(next)
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setThemeState(next)
+      return
+    }
+    themeTransitionRef.current?.skipTransition()
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setThemeState(next))
+    })
+    themeTransitionRef.current = transition
+    // A rapid second click may skip the first animation. Its DOM update still
+    // runs, and rejecting `ready` is expected in that case.
+    transition.ready.catch(() => {})
+    transition.finished.finally(() => {
+      if (themeTransitionRef.current === transition) themeTransitionRef.current = null
+    }).catch(() => {})
   }
   const [lang, setLangState] = useState(() => {
     if (typeof window === 'undefined') return 'en'
