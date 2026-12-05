@@ -7,25 +7,13 @@
     2160,
     2700
   ],
-  "/assets/works/colb-finance/1.poster.webp": [
-    576,
-    720
-  ],
   "/assets/works/colb-finance/10.mp4": [
     960,
     1200
   ],
-  "/assets/works/colb-finance/10.poster.webp": [
-    576,
-    720
-  ],
   "/assets/works/colb-finance/12.mp4": [
     1920,
     1080
-  ],
-  "/assets/works/colb-finance/12.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/colb-finance/2.mp4": [
     960,
@@ -35,10 +23,6 @@
     1920,
     1080
   ],
-  "/assets/works/colb-finance/2.poster.webp": [
-    576,
-    720
-  ],
   "/assets/works/colb-finance/3.mp4": [
     1080,
     1350
@@ -46,10 +30,6 @@
   "/assets/works/colb-finance/3.png": [
     3840,
     2160
-  ],
-  "/assets/works/colb-finance/3.poster.webp": [
-    576,
-    720
   ],
   "/assets/works/colb-finance/4.mp4": [
     1920,
@@ -59,10 +39,6 @@
     1080,
     1080
   ],
-  "/assets/works/colb-finance/4.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/colb-finance/5.mp4": [
     1080,
     1350
@@ -71,25 +47,13 @@
     3840,
     2160
   ],
-  "/assets/works/colb-finance/5.poster.webp": [
-    576,
-    720
-  ],
   "/assets/works/colb-finance/7.mp4": [
-    720,
-    720
-  ],
-  "/assets/works/colb-finance/7.poster.webp": [
     720,
     720
   ],
   "/assets/works/colb-finance/8.mp4": [
     1280,
     720
-  ],
-  "/assets/works/colb-finance/8.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/colb-finance/canp-split-banner.jpeg": [
     3840,
@@ -99,17 +63,9 @@
     1920,
     1080
   ],
-  "/assets/works/colb-finance/colbee-launch.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/colb-finance/colbee-prelaunch.mp4": [
     1920,
     1080
-  ],
-  "/assets/works/colb-finance/colbee-prelaunch.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/colb-finance/csepc-banner.jpeg": [
     2160,
@@ -127,10 +83,6 @@
     1920,
     1080
   ],
-  "/assets/works/colb-finance/horizontal.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/colb-finance/meet-colbee.jpg": [
     3840,
     2160
@@ -147,41 +99,21 @@
     1280,
     720
   ],
-  "/assets/works/re-protocol/1.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/re-protocol/2.mp4": [
     1280,
     720
-  ],
-  "/assets/works/re-protocol/2.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/re-protocol/3.mp4": [
     1280,
     720
   ],
-  "/assets/works/re-protocol/3.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/re-protocol/4.mp4": [
     1280,
     720
   ],
-  "/assets/works/re-protocol/4.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/re-protocol/5.mp4": [
     1920,
     1080
-  ],
-  "/assets/works/re-protocol/5.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/sova-labs/1.mp4": [
     1280,
@@ -191,10 +123,6 @@
     3840,
     2160
   ],
-  "/assets/works/sova-labs/1.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/sova-labs/2.mp4": [
     1280,
     720
@@ -202,10 +130,6 @@
   "/assets/works/sova-labs/2.png": [
     2160,
     2160
-  ],
-  "/assets/works/sova-labs/2.poster.webp": [
-    720,
-    405
   ],
   "/assets/works/sova-labs/3.mp4": [
     720,
@@ -215,24 +139,12 @@
     2048,
     1152
   ],
-  "/assets/works/sova-labs/3.poster.webp": [
-    720,
-    720
-  ],
   "/assets/works/sova-labs/4.mp4": [
     1280,
     720
   ],
-  "/assets/works/sova-labs/4.poster.webp": [
-    720,
-    405
-  ],
   "/assets/works/sova-labs/5.mp4": [
     1280,
     720
-  ],
-  "/assets/works/sova-labs/5.poster.webp": [
-    720,
-    405
   ]
 }

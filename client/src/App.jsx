@@ -1,6 +1,7 @@
 import { Simple } from './components/ui/simple.tsx'
-import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
+import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
 import { translations, LANGS } from './translations.jsx'
 import MusicPlayer from './MusicPlayer.jsx'
@@ -8,35 +9,6 @@ import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED, SECTION_INDICATORS_E
 import GlassCursor from './GlassCursor.jsx'
 import NotFound from './NotFound.jsx'
 import './App.css'
-
-const loadCasePage = () => import('./CasePage.jsx')
-const CasePage = lazy(loadCasePage)
-
-function SocialPhoto({ lang }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-  useEffect(() => {
-    const node = ref.current
-    if (typeof IntersectionObserver === 'undefined') {
-      node.src = '/assets/social-photo-960.webp'
-      return
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '300px' })
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-  return <img ref={ref} className="home-social-photo"
-    src={visible ? '/assets/social-photo-960.webp' : undefined}
-    srcSet={visible ? '/assets/social-photo-480.webp 480w, /assets/social-photo-960.webp 960w' : undefined}
-    sizes="(max-width: 520px) calc(100vw - 40px), 480px"
-    alt={lang === 'ru' ? 'Глеб Дихтиевский' : 'Gleb Dihtievsky'}
-    width="3130" height="2075" decoding="async" />
-}
 
 const API_URL = import.meta.env.VITE_API_URL || ''
 
@@ -316,8 +288,6 @@ function HomePage({ theme, setTheme, lang, setLang }) {
                 <Link
                   key={i}
                   to={`/case/${work.slug}`}
-                  onMouseEnter={loadCasePage}
-                  onFocus={loadCasePage}
                   className={`work-folder${isPressed(i) ? ' is-pressed' : ''}`}
                   style={{ left: `${pos.x}%`, top: `${pos.y}%` }}
                   draggable="false"
@@ -339,7 +309,7 @@ function HomePage({ theme, setTheme, lang, setLang }) {
         {/* Section 3 — socials */}
         <section className="home-section home-section-socials" id="links" ref={(el) => { sectionEls.current[2] = el }}>
           <div className="home-social-portrait">
-            <SocialPhoto lang={lang} />
+            <img className="home-social-photo" src="/assets/social-photo.jpg" alt={lang === 'ru' ? 'Глеб Дихтиевский' : 'Gleb Dihtievsky'} width="3130" height="2075" decoding="async" />
             <p className="home-follow-text">{t.followText}</p>
           </div>
         </section>
@@ -434,9 +404,7 @@ function App() {
       <Routes>
         <Route path="/case/:slug" element={
           <div className="page-transition" key={location.pathname}>
-            <Suspense fallback={<div className="page" aria-busy="true" />}>
-              <CasePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
-            </Suspense>
+            <CasePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
           </div>
         } />
         {/* HomePage lives outside <Routes> (it stays mounted behind case

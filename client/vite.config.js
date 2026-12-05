@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import caseItems from './vite-plugin-case-items.js'
 import seo from './vite-plugin-seo.js'
-import caseDelivery from './vite-plugin-case-delivery.js'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -15,7 +14,6 @@ export default defineConfig({
   plugins: [
     tailwindcss(),
     react(),
-    caseDelivery(),
     caseItems({
       rootDir: 'public/assets/works',
       outFile: 'src/mediaSizes.generated.json',
