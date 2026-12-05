@@ -9,6 +9,7 @@ import mediaLinks from './mediaLinks.js'
 import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
+import useSmoothMediaCorners from './useSmoothMediaCorners.js'
 
 function VideoItem({ src, alt, priority = false }) {
   const videoRef = useRef(null)
@@ -166,11 +167,13 @@ const SOVA_BANNERS = Array.from({ length: 3 }, (_, i) => `/assets/works/sova-lab
 const CASE_ORDER = ['colb-finance', 'sova-labs', 're-protocol']
 
 function ColbMediaItem({ item, priority, order }) {
+  const frameRef = useSmoothMediaCorners()
   const linkUrl = mediaLinks[item.src]
   const size = mediaSizes[item.src]
   return (
     <div
       className="colb-media-item"
+      ref={frameRef}
       // Reserving the box before the file loads is what keeps the page from
       // growing under the reader. Without it every item measured zero until
       // its header arrived, and a fast scroll past nineteen of them meant a

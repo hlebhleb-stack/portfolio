@@ -494,7 +494,6 @@ body {
   max-width: 100%;
   flex-shrink: 0;
   border-radius: 16px;
-  corner-shape: superellipse(1.5);
   overflow: hidden;
 }
 
@@ -502,8 +501,6 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: inherit;
-  corner-shape: inherit;
   filter: brightness(0.85);
 }
 
@@ -827,17 +824,19 @@ body {
 .colb-media-item {
   overflow: hidden;
   border-radius: 16px;
-  corner-shape: superellipse(1.5);
-  background: var(--divider);
+  background: transparent;
   position: relative;
+}
+
+.home-social-portrait.smooth-media-clipped,
+.colb-media-item.smooth-media-clipped {
+  border-radius: 0;
 }
 
 .colb-media-item img,
 .colb-media-item video {
   width: 100%;
   height: auto;
-  border-radius: inherit;
-  corner-shape: inherit;
   display: block;
   opacity: 0;
   transition: opacity 0.5s ease-out;
