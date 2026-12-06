@@ -1092,6 +1092,7 @@ body {
 
   /* Hero */
   .hero-title {
+    font-size: clamp(15px, 4.6vw, 22px);
     white-space: normal;
     text-wrap: balance;
   }
@@ -1101,7 +1102,6 @@ body {
   }
 
   .hero-title:lang(en) {
-    font-size: clamp(15px, 4.6vw, 22px);
     white-space: pre-line;
     text-wrap: wrap;
   }
