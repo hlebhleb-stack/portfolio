@@ -164,7 +164,8 @@ const ScrollProgress = ({
   }
 
   const size = open ? openSize : collapsedSize
-  const radius = open ? 26 : (collapsedSize?.height ?? 32) / 2
+  // Keep the glass flatter at the sides, with continuous squircle corners.
+  const radius = open ? 16 : 10
   const squircle = "[corner-shape:squircle]"
 
   return (
@@ -240,7 +241,7 @@ const ScrollProgress = ({
                         type="button"
                         onClick={() => selectSection(s.id)}
                         className={cn(
-                          "scroll-progress-item relative flex w-full items-center gap-3 rounded-[14px] px-3 py-2 text-left text-sm font-medium leading-none transition-colors",
+                          "scroll-progress-item relative flex w-full items-center gap-3 rounded-[10px] px-3 py-2 text-left text-sm font-medium leading-none transition-colors",
                           squircle,
                           isActive
                             ? "text-foreground"
@@ -251,7 +252,7 @@ const ScrollProgress = ({
                           <motion.span
                             layoutId={`${layoutId}-active`}
                             className={cn(
-                              "absolute inset-0 rounded-[14px] bg-foreground/10",
+                              "absolute inset-0 rounded-[10px] bg-foreground/10",
                               squircle
                             )}
                             transition={

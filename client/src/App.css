@@ -772,7 +772,7 @@ body {
 .mobile-case-progress [data-slot="scroll-progress-surface"] {
   --lg-blur: 7px;
   --lg-glass: color-mix(in srgb, var(--bg) 42%, transparent);
-  --lg-glass-bend: 2.3;
+  --lg-glass-bend: 2.6;
 }
 
 .mobile-case-progress button {
