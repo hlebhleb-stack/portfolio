@@ -761,6 +761,55 @@ body {
   min-width: 0;
 }
 
+/* Rare UI controls expect a preflight reset. Keep it scoped to this widget. */
+.mobile-case-progress {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  color: var(--text);
+  --lg-foreground: var(--text);
+  --lg-corner-shape: squircle;
+}
+
+.mobile-case-progress [data-slot="scroll-progress-surface"] {
+  --lg-blur: 7px;
+  --lg-glass: color-mix(in srgb, var(--bg) 42%, transparent);
+  --lg-glass-bend: 2.3;
+}
+
+.mobile-case-progress button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+}
+
+.mobile-case-progress ul {
+  list-style: none;
+}
+
+.mobile-case-progress .scroll-progress-pill {
+  padding: 6px 16px 6px 8px;
+}
+
+.mobile-case-progress .scroll-progress-menu-measure,
+.mobile-case-progress .scroll-progress-list {
+  padding: 6px;
+}
+
+.mobile-case-progress .scroll-progress-item,
+.mobile-case-progress .scroll-progress-measure-row {
+  padding: 8px 12px;
+}
+
+.mobile-case-progress button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -3px;
+}
+
+@media (max-width: 768px) {
+  .page > .footer {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .colb-section {
   scroll-margin-top: 140px;
   margin-bottom: 64px;

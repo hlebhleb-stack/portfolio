@@ -10,6 +10,7 @@ import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
 import useSmoothMediaCorners from './useSmoothMediaCorners.js'
+import MobileCaseProgress from './MobileCaseProgress.jsx'
 
 function VideoItem({ src, alt, priority = false }) {
   const videoRef = useRef(null)
@@ -101,6 +102,7 @@ function VideoItem({ src, alt, priority = false }) {
       <span ref={sentinelRef} style={{ display: 'none' }} aria-hidden="true" />
       {hasMounted && (
         <video
+          data-glisse-backdrop=""
           ref={videoRef}
           src={src}
           autoPlay
@@ -184,6 +186,7 @@ function ColbMediaItem({ item, priority, order }) {
         <VideoItem src={item.src} alt={item.alt} priority={priority} />
       ) : (
         <img
+          data-glisse-backdrop=""
           src={item.src}
           alt={item.alt}
           decoding="async"
@@ -356,6 +359,7 @@ function ColbCaseBody({ sectionIds, navItems, children }) {
   return (
     <div className="colb-layout" ref={contentRef}>
       <ColbSidebar navItems={navItems} activeId={activeId} onNavigate={handleNavigate} />
+      <MobileCaseProgress sections={navItems} />
       <div className="colb-content">
         {children}
         <div ref={spacerRef} aria-hidden="true" />
