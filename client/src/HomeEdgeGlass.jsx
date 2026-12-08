@@ -7,7 +7,7 @@ const lensStyle = {
   '--lg-glass-bend': 1.7,
   '--lg-glass-dispersion': 1.4,
   '--lg-glass-zoom': 1.29,
-  '--lg-blur': '1px',
+  '--lg-blur': '0.7px',
   '--lg-filter': 'saturate(1)',
   '--lg-glass': 'transparent',
   '--lg-rim-shine': 0,
