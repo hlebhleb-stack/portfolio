@@ -71,6 +71,9 @@ function paintStrip(canvas, content, background) {
       if (![...range.getClientRects()].some(part => part.width && intersects(part, box))) continue
       const parent = text.parentElement
       const font = getComputedStyle(parent)
+      const link = parent.closest('a')
+      const underlined = font.textDecorationLine.includes('underline') ||
+        (link && getComputedStyle(link).textDecorationLine.includes('underline'))
       pen.font = `${font.fontStyle} ${font.fontWeight} ${font.fontSize} ${font.fontFamily}`
       pen.fillStyle = font.color
       pen.globalAlpha = Number(font.opacity)
@@ -87,7 +90,7 @@ function paintStrip(canvas, content, background) {
         if (!at.width || !intersects(at, box)) continue
         const baseline = at.top + (at.height - ascent - descent) / 2 + ascent
         pen.fillText(char, at.left, baseline)
-        if (parent.closest('a')) pen.fillRect(at.left, baseline + 3, at.width, 1)
+        if (underlined) pen.fillRect(at.left, baseline + 3, at.width, 1)
       }
     }
     pen.globalAlpha = 1
