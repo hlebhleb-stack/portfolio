@@ -2,7 +2,7 @@ import { Simple } from './components/ui/simple.tsx'
 import { BounceSidebar } from './components/ui/bounce-sidebar.tsx'
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
-import { translations, LANGS } from './translations.jsx'
+import { translations } from './translations.jsx'
 import columnOverrides from './caseItemsColumns.js'
 import mediaSizes from './mediaSizes.generated.json'
 import mediaLinks from './mediaLinks.js'
@@ -388,7 +388,7 @@ function MediaLinkOverlay({ href }) {
 
 const API_URL = import.meta.env.VITE_API_URL || ''
 
-function CasePage({ theme, setTheme, lang, setLang }) {
+function CasePage({ theme, setTheme, lang }) {
   const { slug } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
@@ -496,18 +496,6 @@ function CasePage({ theme, setTheme, lang, setLang }) {
       {/* Header */}
       <header className="header">
       <div className="header-row">
-        <div className="lang-toggle">
-          {LANGS.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              className={`lang-btn${lang === l.code ? ' active' : ''}`}
-              onClick={() => setLang(l.code)}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
         <Simple
           className="theme-toggle-btn"
           toggled={theme === 'dark'}

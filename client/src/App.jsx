@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import CasePage from './CasePage.jsx'
 import useDocumentMeta from './useDocumentMeta.js'
-import { translations, LANGS } from './translations.jsx'
+import { translations } from './translations.jsx'
 import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED, SECTION_INDICATORS_ENABLED } from './features.js'
 import GlassCursor from './GlassCursor.jsx'
@@ -53,7 +53,7 @@ function defaultWorkPosition(i, count) {
   return { x: 50 + offset, y: 50 }
 }
 
-function HomePage({ theme, setTheme, lang, setLang }) {
+function HomePage({ theme, setTheme, lang }) {
   const portraitRef = useSmoothMediaCorners()
   const sectionsRef = useRef(null)
   const location = useLocation()
@@ -235,18 +235,6 @@ function HomePage({ theme, setTheme, lang, setLang }) {
       {/* Header (fixed) */}
       <header className="header home-header">
       <div className="header-row">
-        <div className="lang-toggle">
-          {LANGS.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              className={`lang-btn${lang === l.code ? ' active' : ''}`}
-              onClick={() => setLang(l.code)}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
         <Simple
           className="theme-toggle-btn"
           toggled={theme === 'dark'}
@@ -370,15 +358,8 @@ function App() {
       if (themeTransitionRef.current === transition) themeTransitionRef.current = null
     }).catch(() => {})
   }
-  const [lang, setLangState] = useState(() => {
-    if (typeof window === 'undefined') return 'en'
-    const stored = window.localStorage.getItem('lang')
-    return translations[stored] ? stored : 'en'
-  })
-  const setLang = (l) => {
-    setLangState(l)
-    try { window.localStorage.setItem('lang', l) } catch { /* ignore */ }
-  }
+  // Language selection is paused; ignore previously saved preferences.
+  const lang = 'en'
   const location = useLocation()
 
   useDocumentMeta(location.pathname, lang)
@@ -417,12 +398,12 @@ function App() {
     <>
       {LIQUID_GLASS_CURSOR_ENABLED && <GlassCursor />}
       <div className={`page-transition home-wrap${isHome ? '' : ' is-hidden'}`}>
-        <HomePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
+        <HomePage theme={theme} setTheme={setTheme} lang={lang} />
       </div>
       <Routes>
         <Route path="/case/:slug" element={
           <div className="page-transition" key={location.pathname}>
-            <CasePage theme={theme} setTheme={setTheme} lang={lang} setLang={setLang} />
+            <CasePage theme={theme} setTheme={setTheme} lang={lang} />
           </div>
         } />
         {/* HomePage lives outside <Routes> (it stays mounted behind case
