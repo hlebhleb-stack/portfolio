@@ -401,6 +401,7 @@ body {
 
 /* ========== Home Page (3 snap sections) ========== */
 .home-page {
+  --home-edge-height: 112px;
   position: relative;
   width: 100%;
   height: 100vh;
@@ -526,17 +527,52 @@ body {
   text-underline-offset: 3px;
 }
 
-.home-page::before,
-.home-page::after {
-  content: '';
+.home-edge-wrap {
   position: fixed;
   left: 0;
   right: 0;
-  height: 140px;
+  height: var(--home-edge-height);
   pointer-events: none;
   z-index: 5;
+  overflow: hidden;
+}
+
+.home-edge-backdrop {
+  position: absolute;
+  left: 0;
+  top: -72px;
+  width: 100%;
+  height: calc(100% + 144px);
+  pointer-events: none;
+}
+
+.home-page .home-edge-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background-image: none;
+  opacity: 0;
+  transition: opacity 140ms ease-out;
+}
+
+.home-page .home-edge-glass[data-drawn] {
   opacity: 1;
-  transition: opacity 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .home-edge-glass {
+    transition: none;
+  }
+}
+
+.home-edge-glass::before,
+.home-edge-glass::after,
+.home-edge-glass .lg-drawn::after {
+  display: none;
 }
 
 /* Section indicator — three hand-drawn squares down the left, below centre */
@@ -583,37 +619,17 @@ body {
   opacity: 1;
 }
 
-.home-page::before {
+.home-edge-wrap--top {
   top: 0;
-  background: linear-gradient(to bottom, var(--bg) 0%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+  /* Blend both the sampled backdrop and the lens into the live content. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
 }
 
-.home-page::after {
+.home-edge-wrap--bottom {
   bottom: 0;
-  background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
-  mask-image: linear-gradient(to top, black 30%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, black 30%, transparent 100%);
-}
-
-/* Desktop: extend home edge fades so the solid band reaches header/footer
-   line and the transparency continues into the content. */
-@media (min-width: 1025px) {
-  .home-page::before,
-  .home-page::after {
-    height: 220px;
-  }
-  .home-page::before {
-    background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 90px, transparent 220px);
-    mask-image: linear-gradient(to bottom, black 90px, transparent 220px);
-    -webkit-mask-image: linear-gradient(to bottom, black 90px, transparent 220px);
-  }
-  .home-page::after {
-    background: linear-gradient(to top, var(--bg) 0%, var(--bg) 90px, transparent 220px);
-    mask-image: linear-gradient(to top, black 90px, transparent 220px);
-    -webkit-mask-image: linear-gradient(to top, black 90px, transparent 220px);
-  }
+  -webkit-mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to top, #000 calc(100% - 28px), transparent);
 }
 
 /* ========== Case Page ========== */
@@ -1064,19 +1080,8 @@ body {
   .scroll-squares {
     padding: 0 60px;
   }
-  .home-page::before,
-  .home-page::after {
-    height: 180px;
-  }
-  .home-page::before {
-    background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 70px, transparent 180px);
-    mask-image: linear-gradient(to bottom, black 70px, transparent 180px);
-    -webkit-mask-image: linear-gradient(to bottom, black 70px, transparent 180px);
-  }
-  .home-page::after {
-    background: linear-gradient(to top, var(--bg) 0%, var(--bg) 70px, transparent 180px);
-    mask-image: linear-gradient(to top, black 70px, transparent 180px);
-    -webkit-mask-image: linear-gradient(to top, black 70px, transparent 180px);
+  .home-page {
+    --home-edge-height: 88px;
   }
 
   .page {
@@ -1147,19 +1152,8 @@ body {
     font-size: 14px;
     max-width: 320px;
   }
-  .home-page::before,
-  .home-page::after {
-    height: 150px;
-  }
-  .home-page::before {
-    background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 55px, transparent 150px);
-    mask-image: linear-gradient(to bottom, black 55px, transparent 150px);
-    -webkit-mask-image: linear-gradient(to bottom, black 55px, transparent 150px);
-  }
-  .home-page::after {
-    background: linear-gradient(to top, var(--bg) 0%, var(--bg) 55px, transparent 150px);
-    mask-image: linear-gradient(to top, black 55px, transparent 150px);
-    -webkit-mask-image: linear-gradient(to top, black 55px, transparent 150px);
+  .home-page {
+    --home-edge-height: 72px;
   }
 
   .page {

@@ -1,5 +1,5 @@
 import { Simple } from './components/ui/simple.tsx'
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom'
 import CasePage from './CasePage.jsx'
@@ -13,6 +13,7 @@ import './App.css'
 import useSmoothMediaCorners from './useSmoothMediaCorners.js'
 
 const API_URL = import.meta.env.VITE_API_URL || ''
+const HomeEdgeGlass = lazy(() => import('./HomeEdgeGlass.jsx'))
 
 function getSessionId() {
   try {
@@ -232,6 +233,7 @@ function HomePage({ theme, setTheme, lang }) {
 
   return (
     <div className={`home-page${onSocials ? ' home-page--socials' : ''}`}>
+      {location.pathname === '/' && <Suspense fallback={null}><HomeEdgeGlass contentRef={sectionsRef} theme={theme} /></Suspense>}
       {/* Header (fixed) */}
       <header className="header home-header">
       <div className="header-row">
