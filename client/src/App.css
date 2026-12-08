@@ -969,16 +969,57 @@ body {
   }
 }
 
-.case-not-found {
-  text-align: center;
-  margin-top: 200px;
+.not-found-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background: var(--bg);
 }
 
-.case-not-found h2 {
-  font-size: 26px;
-  font-weight: 550;
-  color: var(--text);
-  margin-bottom: 20px;
+.not-found-page .hero-title {
+  font-size: clamp(48px, 8vw, 80px);
+}
+
+.not-found-link {
+  position: relative;
+  display: block;
+  width: 10em;
+  height: 4em;
+  color: inherit;
+  text-decoration: none;
+}
+
+.not-found-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.not-found-fallback.is-hidden {
+  visibility: hidden;
+}
+
+.not-found-effect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.not-found-effect.is-ready {
+  opacity: 1;
+}
+
+/* Render enough ASCII cells to keep the compact heading legible. */
+.not-found-ascii {
+  width: 20em;
+  height: 8em;
+  transform: scale(0.5);
+  transform-origin: top left;
 }
 
 /* Touch-primary devices (any width/orientation) get the same no-custom-cursor,

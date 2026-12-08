@@ -412,7 +412,7 @@ function App() {
         <Route path="/" element={null} />
         <Route path="*" element={
           <div className="page-transition" key={location.pathname}>
-            <NotFound lang={lang} />
+            <NotFound theme={theme} />
           </div>
         } />
       </Routes>

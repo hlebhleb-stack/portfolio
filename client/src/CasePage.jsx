@@ -489,7 +489,7 @@ function CasePage({ theme, setTheme, lang }) {
     }
   }, [slug, navigate, location.key])
 
-  if (!isKnownCase) return <NotFound lang={lang} />
+  if (!isKnownCase) return <NotFound theme={theme} />
 
   return (
     <div className="page">
