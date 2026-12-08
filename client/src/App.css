@@ -75,11 +75,12 @@ body {
   position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .lang-toggle {
-  display: flex;
+  /* Keep the language controls available to restore later. */
+  display: none;
   gap: 12px;
 }
 
