@@ -336,10 +336,7 @@ function App() {
     document.documentElement.classList.toggle('system-cursor', !LIQUID_GLASS_CURSOR_ENABLED)
     return () => document.documentElement.classList.remove('system-cursor')
   }, [])
-  // Starts from the system setting (index.html has already painted it, so
-  // there is no flash) and keeps following it until the visitor picks a theme
-  // with the toggle. That pick is not stored: a reload goes back to the system.
-  const [theme, setThemeState] = useState('light')
+  const [theme, setThemeState] = useState(() => document.documentElement.dataset.theme || 'light')
   const themeTransitionRef = useRef(null)
   const setTheme = (next) => {
     if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -382,6 +379,10 @@ function App() {
     const root = document.documentElement
     root.classList.add('theme-switching')
     root.setAttribute('data-theme', theme)
+    root.style.removeProperty('background-color')
+    try {
+      localStorage.setItem('portfolio-theme', theme)
+    } catch { /* Keep the in-memory choice when storage is disabled. */ }
     // Reading a computed style forces the recolour to happen now, while
     // transitions are still off; removing the class afterwards animates nothing.
     void window.getComputedStyle(root).color

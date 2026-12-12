@@ -983,57 +983,109 @@ body {
   }
 }
 
-.not-found-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
-  overflow: hidden;
+html:has(.not-found-page), body:has(.not-found-page) {
   background: var(--bg);
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
-.not-found-page .hero-title {
-  font-size: clamp(48px, 8vw, 80px);
-}
-
-.not-found-link {
-  position: relative;
-  display: block;
-  width: 10em;
-  height: 4em;
-  color: inherit;
-  text-decoration: none;
-}
-
-.not-found-fallback {
-  position: absolute;
-  inset: 0;
+.not-found-page {
+  position: fixed;
+  inset: 0 0 auto;
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
-.not-found-fallback.is-hidden {
-  visibility: hidden;
+.terminal {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  font: 400 12px/14px "Local Terminal", "SF Mono Terminal", ui-monospace, Menlo, monospace;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: auto;
 }
 
-.not-found-effect {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
+.terminal-screen {
+  height: 100%;
+  padding: 4px 5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  cursor: text;
+}
+.terminal-screen pre, .terminal-screen h1, .terminal-screen input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+.terminal-screen pre { margin: 1lh 0; }
+.terminal-hint { margin-bottom: 1lh; }
+.terminal-screen form { display: flex; }
+.terminal-screen label { white-space: pre; }
+.terminal-input {
+  flex: 1;
+  min-width: 0;
+  overflow: clip;
+}
+.terminal-screen input {
+  display: block;
+  width: 100%;
+  outline: none;
+  border-radius: 0;
+}
+.terminal-screen input:placeholder-shown {
+  caret-color: transparent;
+  background: linear-gradient(currentColor, currentColor) left center / 1ch 100% no-repeat;
+}
+[data-theme="dark"] .terminal { color-scheme: dark; }
+html { background-color: var(--bg); }
+
+@media (pointer: coarse), (max-width: 768px) {
+  .terminal {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .terminal-screen { padding: 12px; }
+  .terminal-detail { display: none; }
+  .terminal-screen pre {
+    font-size: 10px;
+    line-height: 10px;
+    margin: 12px 0;
+  }
+  .terminal-hint { margin-bottom: 6px; }
+  .terminal-screen form {
+    align-items: center;
+    min-height: 44px;
+    margin-block: -6px;
+  }
+  /* iOS needs a 16px input to avoid zoom. Match the 13px prompt visually. */
+  .terminal-screen input {
+    font-size: 16px;
+    line-height: 22px;
+    height: 44px;
+    width: calc(100% * 16 / 13);
+    transform: scale(.8125);
+    transform-origin: left center;
+    appearance: none;
+  }
+  .terminal-screen input:placeholder-shown { background-size: 1ch 22px; }
 }
 
-.not-found-effect.is-ready {
-  opacity: 1;
-}
-
-/* Render enough ASCII cells to keep the compact heading legible. */
-.not-found-ascii {
-  width: 20em;
-  height: 8em;
-  transform: scale(0.5);
-  transform-origin: top left;
+@media (max-height: 380px) and (pointer: coarse) {
+  .terminal-screen { padding-block: 6px; }
+  .terminal-screen pre { margin-block: 6px; }
 }
 
 /* Touch-primary devices (any width/orientation) get the same no-custom-cursor,

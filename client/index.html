@@ -4,12 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Set the theme before the first paint so a dark-mode system never
-         flashes the light page while the bundle loads. App.jsx reads it back. -->
+    <!-- Restore the visitor's choice before the first paint. -->
     <script>
+      let theme = 'light'
       try {
-        document.documentElement.setAttribute('data-theme', 'light')
-      } catch (e) { /* stays light */ }
+        if (localStorage.getItem('portfolio-theme') === 'dark') theme = 'dark'
+      } catch { /* Storage is optional. */ }
+      document.documentElement.dataset.theme = theme
+      document.documentElement.style.backgroundColor = theme === 'dark' ? '#000' : '#fff'
     </script>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-circle-32.png" />
