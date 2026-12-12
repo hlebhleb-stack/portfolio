@@ -1,5 +1,5 @@
 import { Simple } from './components/ui/simple.tsx'
-import { BounceSidebar } from './components/ui/bounce-sidebar.tsx'
+import CaseNavigation from './CaseNavigation.jsx'
 import React, { useEffect, useRef, useState } from 'react'
 import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { translations } from './translations.jsx'
@@ -10,7 +10,6 @@ import MusicPlayer from './MusicPlayer.jsx'
 import { MUSIC_PLAYER_ENABLED } from './features.js'
 import NotFound from './NotFound.jsx'
 import useSmoothMediaCorners from './useSmoothMediaCorners.js'
-import MobileCaseProgress from './MobileCaseProgress.jsx'
 
 function VideoItem({ src, alt, priority = false }) {
   const videoRef = useRef(null)
@@ -254,116 +253,11 @@ function ColbLabel({ children }) {
   return <p className="colb-section-label">{children}</p>
 }
 
-function ColbSidebar({ navItems, activeId, onNavigate }) {
+function ColbCaseBody({ navItems, children }) {
   return (
-    <nav className="colb-sidebar" aria-label="Case sections">
-      <BounceSidebar
-        dotColor="var(--text)"
-        items={navItems.map((entry) => entry.label)}
-        value={Math.max(0, navItems.findIndex((entry) => entry.id === activeId))}
-        onChange={(index) => onNavigate(navItems[index].id)}
-      />
-    </nav>
-  )
-}
-
-function ColbCaseBody({ sectionIds, navItems, children }) {
-  const contentRef = useRef(null)
-  const spacerRef = useRef(null)
-  const pickedRef = useRef(null)
-  const [activeId, setActiveId] = useState(sectionIds[0])
-
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-    if (sections.length === 0) return
-    // The final section never needs to reach the top of the viewport: clicking it
-    // just scrolls to the bottom, and the `atBottom` branch below highlights it.
-    // Only the one before it has to be reachable, which needs far less room.
-    const target = sections[sections.length - 2]
-    if (!target) return
-    const SCROLL_MARGIN = 140
-    const updateSpacer = () => {
-      if (!spacerRef.current) return
-      spacerRef.current.style.height = '0px'
-      const targetTop = target.getBoundingClientRect().top + window.scrollY
-      const shortfall = targetTop - SCROLL_MARGIN + window.innerHeight - document.documentElement.scrollHeight
-      spacerRef.current.style.height = `${Math.max(0, shortfall)}px`
-    }
-    updateSpacer()
-    window.addEventListener('resize', updateSpacer)
-    return () => window.removeEventListener('resize', updateSpacer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionIds.join(',')])
-
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-    if (sections.length === 0) return
-    const OFFSET = 160
-    let ticking = false
-    const update = () => {
-      ticking = false
-      // A section picked from the sidebar stays lit until the reader scrolls
-      // themselves: the last two sections share the same bottom scroll position,
-      // so position alone can't tell which one was asked for.
-      if (pickedRef.current) {
-        setActiveId(pickedRef.current)
-        return
-      }
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
-      if (atBottom) {
-        setActiveId(sections[sections.length - 1].id)
-        return
-      }
-      let current = sections[0].id
-      for (const s of sections) {
-        if (s.getBoundingClientRect().top - OFFSET <= 0) current = s.id
-      }
-      setActiveId(current)
-    }
-    const onScroll = () => {
-      if (ticking) return
-      ticking = true
-      requestAnimationFrame(update)
-    }
-    const releasePick = () => {
-      if (!pickedRef.current) return
-      pickedRef.current = null
-      onScroll()
-    }
-    update()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    window.addEventListener('wheel', releasePick, { passive: true })
-    window.addEventListener('touchstart', releasePick, { passive: true })
-    window.addEventListener('keydown', releasePick)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      window.removeEventListener('wheel', releasePick)
-      window.removeEventListener('touchstart', releasePick)
-      window.removeEventListener('keydown', releasePick)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionIds.join(',')])
-
-  const handleNavigate = (id) => {
-    pickedRef.current = id
-    setActiveId(id)
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
-
-  return (
-    <div className="colb-layout" ref={contentRef}>
-      <ColbSidebar navItems={navItems} activeId={activeId} onNavigate={handleNavigate} />
-      <MobileCaseProgress sections={navItems} />
-      <div className="colb-content">
-        {children}
-        <div ref={spacerRef} aria-hidden="true" />
-      </div>
+    <div className="colb-layout layout-strip">
+      <CaseNavigation navItems={navItems} />
+      <div className="colb-content">{children}</div>
     </div>
   )
 }
@@ -429,7 +323,7 @@ function CasePage({ theme, setTheme, lang }) {
     const getScale = () =>
       (window.visualViewport && window.visualViewport.scale) || 1
     const onTouchStart = (e) => {
-      if (e.touches.length > 1 || getScale() > 1.01) {
+      if (e.target.closest('.case-nav') || e.touches.length > 1 || getScale() > 1.01) {
         touchCancelled.current = true
         return
       }
@@ -512,7 +406,6 @@ function CasePage({ theme, setTheme, lang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            sectionIds={['context', 'role', 'motion-videos', 'brand-social', 'one-pager', 'gitbook', 'brand-kit', 'newsletter', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
@@ -536,7 +429,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="motion-videos" className="colb-section">
-              <p className="colb-section-label">{nav.motionVideos}</p>
+              <ColbLabel>{nav.motionVideos}</ColbLabel>
               <p className="colb-text">{content.motionVideosP1a}{' '}{content.motionVideosP1b}</p>
               <ColbMedia
                 items={COLB_NEW_VIDEOS.map((src, i) => ({ type: 'video', src, alt: `Colbee launch video ${i + 1}` }))}
@@ -549,7 +442,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="brand-social" className="colb-section">
-              <p className="colb-section-label">{nav.brandSocial}</p>
+              <ColbLabel>{nav.brandSocial}</ColbLabel>
               <p className="colb-text">{content.extraNews}</p>
               <p className="colb-text">{content.extraNewsLink}</p>
               <p className="colb-text">{content.editorial}</p>
@@ -559,13 +452,13 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="one-pager" className="colb-section">
-              <p className="colb-section-label">{nav.onePager}</p>
+              <ColbLabel>{nav.onePager}</ColbLabel>
               <p className="colb-text">{content.onePager}</p>
               <ColbMedia items={[{ type: 'image', src: COLB_ONE_PAGER, alt: 'Colb one pager document' }]} />
             </section>
 
             <section id="gitbook" className="colb-section">
-              <p className="colb-section-label">{nav.gitbook}</p>
+              <ColbLabel>{nav.gitbook}</ColbLabel>
               <p className="colb-text">{content.gitbook}</p>
               <ColbMedia items={[{ type: 'image', src: COLB_GITBOOK, alt: 'Colb GitBook visuals' }]} />
               <a
@@ -579,7 +472,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="brand-kit" className="colb-section">
-              <p className="colb-section-label">{nav.brandKit}</p>
+              <ColbLabel>{nav.brandKit}</ColbLabel>
               <p className="colb-text">{content.brandKit}</p>
               <a
                 href="https://colb.notion.site/Brandkit-3bab18b18c1780fc988ed82a2438ce84"
@@ -612,7 +505,6 @@ function CasePage({ theme, setTheme, lang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            sectionIds={['context', 'role', 'motion-videos', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
@@ -631,7 +523,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="motion-videos" className="colb-section">
-              <p className="colb-section-label">{nav.motionVideos}</p>
+              <ColbLabel>{nav.motionVideos}</ColbLabel>
               <p className="colb-text">{content.motionVideos}</p>
               <ColbMedia
                 items={RE_VIDEOS.map((src, i) => ({ type: 'video', src, alt: `Re motion video ${i + 1}` }))}
@@ -651,7 +543,6 @@ function CasePage({ theme, setTheme, lang }) {
         const content = caseTranslation.content
         return (
           <ColbCaseBody
-            sectionIds={['context', 'role', 'motion-videos', 'banners', 'output']}
             navItems={[
               { id: 'context', label: nav.context },
               { id: 'role', label: nav.role },
@@ -671,7 +562,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="motion-videos" className="colb-section">
-              <p className="colb-section-label">{nav.motionVideos}</p>
+              <ColbLabel>{nav.motionVideos}</ColbLabel>
               <p className="colb-text">{content.motionVideos}</p>
               <ColbMedia
                 items={SOVA_VIDEOS.map((src, i) => ({ type: 'video', src, alt: `Sova motion video ${i + 1}` }))}
@@ -679,7 +570,7 @@ function CasePage({ theme, setTheme, lang }) {
             </section>
 
             <section id="banners" className="colb-section">
-              <p className="colb-section-label">{nav.banners}</p>
+              <ColbLabel>{nav.banners}</ColbLabel>
               <p className="colb-text">{content.banners}</p>
               <ColbMedia
                 items={SOVA_BANNERS.map((src, i) => ({ type: 'image', src, alt: `Sova banner ${i + 1}` }))}
@@ -693,16 +584,6 @@ function CasePage({ theme, setTheme, lang }) {
           </ColbCaseBody>
         )
       })()}
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-main">
-          <a href={`/assets/cv-${lang}.pdf`} target="_blank" rel="noopener noreferrer" className="footer-cv">{t.cv}</a>
-          <a href="mailto:glebaaagleb@gmail.com" className="footer-email">
-            glebaaagleb@gmail.com
-          </a>
-        </div>
-      </footer>
     </div>
   )
 }
