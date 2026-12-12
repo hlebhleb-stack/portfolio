@@ -10,7 +10,6 @@ import { MUSIC_PLAYER_ENABLED, LIQUID_GLASS_CURSOR_ENABLED, SECTION_INDICATORS_E
 import GlassCursor from './GlassCursor.jsx'
 import NotFound from './NotFound.jsx'
 import './App.css'
-import useSmoothMediaCorners from './useSmoothMediaCorners.js'
 
 const API_URL = import.meta.env.VITE_API_URL || ''
 
@@ -54,7 +53,6 @@ function defaultWorkPosition(i, count) {
 }
 
 function HomePage({ theme, setTheme, lang }) {
-  const portraitRef = useSmoothMediaCorners()
   const sectionsRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
@@ -299,8 +297,10 @@ function HomePage({ theme, setTheme, lang }) {
 
         {/* Section 3 — socials */}
         <section className="home-section home-section-socials" id="links" ref={(el) => { sectionEls.current[2] = el }}>
-          <div className="home-social-portrait" ref={portraitRef}>
-            <img className="home-social-photo" src="/assets/social-photo.jpg" alt={lang === 'ru' ? 'Глеб Дихтиевский' : 'Gleb Dihtievsky'} width="3130" height="2075" decoding="async" />
+          <div className="home-social-portrait">
+            <div className="portrait-feather">
+              <img className="home-social-photo" src="/assets/social-photo.jpg" alt={lang === 'ru' ? 'Глеб Дихтиевский' : 'Gleb Dihtievsky'} width="3130" height="2075" decoding="async" />
+            </div>
             <p className="home-follow-text">{t.followText}</p>
           </div>
         </section>

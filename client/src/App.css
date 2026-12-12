@@ -494,8 +494,25 @@ body {
   width: 480px;
   max-width: 100%;
   flex-shrink: 0;
-  border-radius: 16px;
-  overflow: hidden;
+}
+
+/* Fade into the live page background, independently of the links above it. */
+.portrait-feather {
+  position: relative;
+  -webkit-mask: url('./portrait-feather.svg') center / 100% 100% no-repeat;
+  mask: url('./portrait-feather.svg') center / 100% 100% no-repeat;
+}
+
+.portrait-feather::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --soft: #000, #0009 5%, transparent 13%, transparent 87%, #0009 95%, #000;
+  -webkit-mask-image: linear-gradient(to right, var(--soft)), linear-gradient(to bottom, var(--soft));
+  mask-image: linear-gradient(to right, var(--soft)), linear-gradient(to bottom, var(--soft));
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
 }
 
 .home-social-photo {
@@ -897,7 +914,6 @@ body {
   position: relative;
 }
 
-.home-social-portrait.smooth-media-clipped,
 .colb-media-item.smooth-media-clipped {
   border-radius: 0;
 }
