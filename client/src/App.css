@@ -725,6 +725,126 @@ body {
   }
 }
 
+/* ========== Colb case — sidebar TOC + document layout ========== */
+.colb-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 64px;
+  margin-top: 140px;
+}
+
+.colb-sidebar {
+  position: sticky;
+  top: 140px;
+  width: 180px;
+  flex-shrink: 0;
+}
+
+/* Scoped equivalent of the preflight defaults expected by Rare UI. The
+   site's unlayered spacing reset otherwise overrides Tailwind's utilities. */
+.colb-sidebar [data-slot="bounce-sidebar"] {
+  padding-left: 24px;
+  list-style: none;
+}
+
+.colb-sidebar [data-slot="bounce-sidebar-item"] {
+  padding: 4px;
+  background: transparent;
+  border: 0;
+  font-family: inherit;
+  line-height: 20px;
+}
+
+.colb-sidebar [data-slot="bounce-sidebar-item"]:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.colb-sidebar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.colb-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.colb-sidebar-item button {
+  display: block;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  cursor: none;
+  padding: 0;
+  text-align: left;
+  transition: color 0.2s;
+}
+
+.colb-sidebar-item button:hover,
+.colb-sidebar-item button.active {
+  color: var(--text);
+}
+
+.colb-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Rare UI controls expect a preflight reset. Keep it scoped to this widget. */
+.mobile-case-progress {
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  color: var(--text);
+  --lg-foreground: var(--text);
+  --lg-corner-shape: squircle;
+}
+
+.mobile-case-progress [data-slot="scroll-progress-surface"] {
+  --lg-blur: 7px;
+  --lg-glass: color-mix(in srgb, var(--bg) 42%, transparent);
+  --lg-glass-bend: 2.6;
+}
+
+.mobile-case-progress button {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+}
+
+.mobile-case-progress ul {
+  list-style: none;
+}
+
+.mobile-case-progress .scroll-progress-pill {
+  padding: 6px 16px 6px 8px;
+}
+
+.mobile-case-progress .scroll-progress-menu-measure,
+.mobile-case-progress .scroll-progress-list {
+  padding: 6px;
+}
+
+.mobile-case-progress .scroll-progress-item,
+.mobile-case-progress .scroll-progress-measure-row {
+  padding: 8px 12px;
+}
+
+.mobile-case-progress button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -3px;
+}
+
+@media (max-width: 768px) {
+  .page > .footer {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .colb-section {
   scroll-margin-top: 140px;
   margin-bottom: 64px;
@@ -838,6 +958,15 @@ body {
 }
 
 @media (max-width: 1024px) {
+  .colb-sidebar {
+    display: none;
+  }
+
+  .colb-layout {
+    gap: 0;
+    margin-top: 100px;
+  }
+
   .colb-media-item .video-mute-btn,
   .colb-media-item .video-link-btn {
     opacity: 1;
@@ -845,6 +974,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  .colb-layout {
+    margin-top: 64px;
+  }
+
   .colb-media-grid {
     flex-direction: column;
   }
