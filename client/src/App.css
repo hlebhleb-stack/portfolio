@@ -34,6 +34,21 @@ body {
   flex-direction: column;
 }
 
+.ascii-trail span {
+  position: fixed;
+  z-index: 9999;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  text-align: center;
+  font: 400 13px/14px "Local Terminal", ui-monospace, Menlo, monospace;
+  color: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
 /* Custom cursor: the reference's WebGL lens, without either shadow. */
 .custom-cursor {
   position: fixed;
@@ -499,6 +514,8 @@ body {
 /* Fade into the live page background, independently of the links above it. */
 .portrait-feather {
   position: relative;
+  -webkit-user-select: none;
+  user-select: none;
   -webkit-mask: url('./portrait-feather.svg') center / 100% 100% no-repeat;
   mask: url('./portrait-feather.svg') center / 100% 100% no-repeat;
 }
