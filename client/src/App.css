@@ -865,21 +865,19 @@ body {
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
+  .colb-inline-link {
+    transition: background-size 220ms, background-color 220ms;
+  }
+
   .colb-inline-link:hover {
-    animation: link-underline-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-size: 0 1px;
+    background-color: rgb(87 184 255 / 22%);
   }
 }
 
-@keyframes link-underline-sweep {
-  0% { background-size: 100% 1px; background-position: right bottom; }
-  45% { background-size: 0% 1px; background-position: right bottom; }
-  46% { background-size: 0% 1px; background-position: left bottom; }
-  100% { background-size: 100% 1px; background-position: left bottom; }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .colb-inline-link:hover {
-    animation: none;
+  .colb-inline-link {
+    transition: none;
   }
 }
 
