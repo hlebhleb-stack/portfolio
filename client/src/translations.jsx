@@ -27,7 +27,7 @@ export const translations = {
     heroText: 'Designer focused on digital brands. I work across\nanimation, campaign visuals, and brand assets.',
     followText: (
       <>
-        Follow me on {socialLink('https://x.com/glebaagleb', 'X')}, {socialLink('https://t.me/glebaagleb', 'Telegram')}, {socialLink('https://www.behance.net/gleb_diht', 'Behance')}, and {socialLink('https://www.linkedin.com/in/gleb-dihtievsky/', 'LinkedIn')}.
+        Follow me on {socialLink('https://x.com/glebaagleb', 'X')}, {socialLink('https://t.me/glebaagleb', 'Telegram')}, {socialLink('https://www.behance.net/gleb_diht', 'Behance')} {socialLink('https://www.linkedin.com/in/gleb-dihtievsky/', 'LinkedIn')}.
       </>
     ),
     cv: 'CV',
