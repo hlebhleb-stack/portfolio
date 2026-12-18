@@ -560,6 +560,40 @@ body {
   text-underline-offset: 3px;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .home-follow-link {
+    text-decoration: none;
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: left bottom;
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .home-follow-link,
+  .footer-cv,
+  .footer-email {
+    transition: background-size 220ms, background-color 220ms;
+  }
+
+  .home-follow-link:hover,
+  .footer-cv:hover,
+  .footer-email:hover {
+    background-size: 0 1px;
+    background-color: rgb(87 184 255 / 22%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-follow-link,
+    .footer-cv,
+    .footer-email {
+      transition: none;
+    }
+  }
+}
+
 .home-page::before,
 .home-page::after {
   content: '';
