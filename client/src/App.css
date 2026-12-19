@@ -873,9 +873,18 @@ body {
   outline-offset: -3px;
 }
 
+.colb-content > .colb-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 48px;
+}
+
+.colb-content > .colb-section:last-child > :last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 768px) {
-  .page > .footer {
-    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  .colb-content > .colb-section:last-child {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 }
 

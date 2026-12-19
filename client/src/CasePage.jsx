@@ -269,33 +269,8 @@ function ColbSidebar({ navItems, activeId, onNavigate }) {
 
 function ColbCaseBody({ sectionIds, navItems, children }) {
   const contentRef = useRef(null)
-  const spacerRef = useRef(null)
   const pickedRef = useRef(null)
   const [activeId, setActiveId] = useState(sectionIds[0])
-
-  useEffect(() => {
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-    if (sections.length === 0) return
-    // The final section never needs to reach the top of the viewport: clicking it
-    // just scrolls to the bottom, and the `atBottom` branch below highlights it.
-    // Only the one before it has to be reachable, which needs far less room.
-    const target = sections[sections.length - 2]
-    if (!target) return
-    const SCROLL_MARGIN = 140
-    const updateSpacer = () => {
-      if (!spacerRef.current) return
-      spacerRef.current.style.height = '0px'
-      const targetTop = target.getBoundingClientRect().top + window.scrollY
-      const shortfall = targetTop - SCROLL_MARGIN + window.innerHeight - document.documentElement.scrollHeight
-      spacerRef.current.style.height = `${Math.max(0, shortfall)}px`
-    }
-    updateSpacer()
-    window.addEventListener('resize', updateSpacer)
-    return () => window.removeEventListener('resize', updateSpacer)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sectionIds.join(',')])
 
   useEffect(() => {
     const sections = sectionIds
@@ -362,7 +337,6 @@ function ColbCaseBody({ sectionIds, navItems, children }) {
       <MobileCaseProgress sections={navItems} />
       <div className="colb-content">
         {children}
-        <div ref={spacerRef} aria-hidden="true" />
       </div>
     </div>
   )
@@ -693,16 +667,6 @@ function CasePage({ theme, setTheme, lang }) {
           </ColbCaseBody>
         )
       })()}
-
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-main">
-          <a href={`/assets/cv-${lang}.pdf`} target="_blank" rel="noopener noreferrer" className="footer-cv">{t.cv}</a>
-          <a href="mailto:glebaaagleb@gmail.com" className="footer-email">
-            glebaaagleb@gmail.com
-          </a>
-        </div>
-      </footer>
     </div>
   )
 }
